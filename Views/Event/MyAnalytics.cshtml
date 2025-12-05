@@ -1,0 +1,370 @@
+@{
+    ViewData["Title"] = "Analytics Dashboard";
+    var events = ViewBag.Events as List<VirtualEventTicketingSystem.Models.Event>;
+    var selectedEventId = ViewBag.SelectedEventId as int?;
+}
+
+<style>
+    :root {
+        --color-primary: #2B6CB0;
+        --color-bg: #F9FBFE;
+    }
+
+    body {
+        background: var(--color-bg);
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+
+    .analytics-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 2rem 0;
+        margin: -1.5rem -15px 2rem -15px;
+    }
+
+    .chart-card {
+        background: white;
+        padding: 2rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        margin-bottom: 2rem;
+    }
+
+    .stat-card {
+        background: white;
+        padding: 1.5rem;
+        border-radius: 12px;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .stat-card h3 {
+        font-size: 2rem;
+        margin: 0;
+        color: var(--color-primary);
+    }
+
+    .stat-card p {
+        margin: 0;
+        color: #6c757d;
+    }
+</style>
+
+<div class="container-fluid px-0">
+    <!-- Analytics Header -->
+    <div class="analytics-header">
+        <div class="container">
+            <h1 class="mb-2"><i class="fas fa-chart-line me-2"></i>Analytics Dashboard</h1>
+            <p class="mb-0 opacity-75">Organizer insights and performance metrics</p>
+        </div>
+    </div>
+
+    <div class="container pb-5">
+        <!-- Summary Stats Row -->
+        <div class="row mb-4" id="summary-stats">
+            <div class="col-md-3 mb-3">
+                <div class="stat-card">
+                    <h3 id="total-revenue">$0.00</h3>
+                    <p>Total Revenue</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card">
+                    <h3 id="tickets-sold">0</h3>
+                    <p>Tickets Sold</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card">
+                    <h3 id="active-events">0</h3>
+                    <p>Active Events</p>
+                </div>
+            </div>
+            <div class="col-md-3 mb-3">
+                <div class="stat-card">
+                    <h3 id="avg-ticket-price">$0.00</h3>
+                    <p>Avg Ticket Price</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row -->
+        <div class="row">
+            <!-- Chart 1: Ticket Sales by Category -->
+            <div class="col-md-6 mb-4">
+                <div class="chart-card">
+                    <h4 class="mb-3">Ticket Sales by Category</h4>
+                    <canvas id="categoryChart"></canvas>
+                </div>
+            </div>
+
+            <!-- Chart 2: Revenue by Month -->
+            <div class="col-md-6 mb-4">
+                <div class="chart-card">
+                    <h4 class="mb-3">Revenue by Month</h4>
+                    <canvas id="revenueChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <!-- Top 5 Best-Selling Events Table -->
+        <div class="chart-card">
+            <h4 class="mb-3"><i class="fas fa-trophy text-warning me-2"></i>Top 5 Best-Selling Events</h4>
+            <div class="table-responsive">
+                <table class="table table-hover" id="topEventsTable">
+                    <thead class="table-light">
+                        <tr>
+                            <th>#</th>
+                            <th>Event Name</th>
+                            <th>Category</th>
+                            <th>Date</th>
+                            <th class="text-center">Tickets Sold</th>
+                            <th class="text-end">Revenue</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td colspan="6" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                    <tfoot class="table-light" id="topEventsFooter" style="display: none;">
+                        <tr>
+                            <th colspan="4" class="text-end">Total:</th>
+                            <th class="text-center" id="total-tickets-sold">0</th>
+                            <th class="text-end text-success fw-bold" id="total-revenue-footer">$0.00</th>
+                        </tr>
+                    </tfoot>
+                </table>
+            </div>
+        </div>
+
+        <!-- Export & Filter Controls -->
+        <div class="d-flex justify-content-between mt-4">
+            <div>
+                <button class="btn btn-outline-primary" onclick="refreshData()">
+                    <i class="fas fa-sync-alt me-1"></i> Refresh Data
+                </button>
+            </div>
+            <div>
+                <button class="btn btn-success" onclick="exportToExcel()">
+                    <i class="fas fa-file-excel me-1"></i> Export to Excel
+                </button>
+                <button class="btn btn-danger" onclick="exportToPDF()">
+                    <i class="fas fa-file-pdf me-1"></i> Export to PDF
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+    <script>
+        let categoryChart, revenueChart;
+
+        function loadAnalytics() {
+            const eventId = document.getElementById('eventFilter')?.value || null;
+            const url = `/Event/GetAnalyticsData${eventId ? '?eventId=' + eventId : ''}`;
+
+            fetch(url)
+                .then(response => response.json())
+                .then(data => {
+                    updateSummaryStats(data);
+                    updateCharts(data);
+                    updateTopEventsTable(data.topEvents);
+                })
+                .catch(error => {
+                    console.error('Error loading analytics:', error);
+                });
+        }
+
+        function updateSummaryStats(data) {
+            const totalRevenue = data.summaryStats?.totalRevenue || 0;
+            const ticketsSold = data.summaryStats?.ticketsSold || 0;
+            const activeEvents = data.summaryStats?.activeEvents || 0;
+            const avgTicketPrice = ticketsSold > 0 ? totalRevenue / ticketsSold : 0;
+
+            document.getElementById('total-revenue').textContent = '$' + totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            document.getElementById('tickets-sold').textContent = ticketsSold.toLocaleString();
+            document.getElementById('active-events').textContent = activeEvents;
+            document.getElementById('avg-ticket-price').textContent = '$' + avgTicketPrice.toFixed(2);
+        }
+
+        function updateCharts(data) {
+            // Chart 1: Ticket Sales by Category (Doughnut Chart)
+            const categoryCtx = document.getElementById('categoryChart').getContext('2d');
+            if (categoryChart) {
+                categoryChart.destroy();
+            }
+
+            const categoryLabels = data.salesByCategory.map(c => c.category);
+            const categoryData = data.salesByCategory.map(c => c.sales);
+            const categoryColors = ['#4F46E5', '#DC2626', '#16A34A', '#06B6D4', '#F59E0B', '#8B5CF6', '#EC4899', '#14B8A6'];
+
+            categoryChart = new Chart(categoryCtx, {
+                type: 'doughnut',
+                data: {
+                    labels: categoryLabels,
+                    datasets: [{
+                        label: 'Tickets Sold',
+                        data: categoryData,
+                        backgroundColor: categoryColors.slice(0, categoryLabels.length),
+                        borderWidth: 2,
+                        borderColor: '#fff'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    plugins: {
+                        legend: {
+                            position: 'bottom',
+                            labels: {
+                                padding: 15,
+                                font: {
+                                    size: 12
+                                }
+                            }
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    const label = context.label || '';
+                                    const value = context.parsed || 0;
+                                    const total = context.dataset.data.reduce((a, b) => a + b, 0);
+                                    const percentage = total > 0 ? ((value / total) * 100).toFixed(1) : 0;
+                                    return `${label}: ${value} tickets (${percentage}%)`;
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+
+            // Chart 2: Revenue by Month (Line Chart)
+            const revenueCtx = document.getElementById('revenueChart').getContext('2d');
+            if (revenueChart) {
+                revenueChart.destroy();
+            }
+
+            const revenueLabels = data.revenueByMonth.map(r => {
+                const [year, month] = r.month.split('-');
+                const monthNames = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+                return monthNames[parseInt(month) - 1];
+            });
+            const revenueData = data.revenueByMonth.map(r => r.revenue);
+
+            revenueChart = new Chart(revenueCtx, {
+                type: 'line',
+                data: {
+                    labels: revenueLabels,
+                    datasets: [{
+                        label: 'Revenue ($)',
+                        data: revenueData,
+                        borderColor: '#2B6CB0',
+                        backgroundColor: 'rgba(43, 108, 176, 0.1)',
+                        tension: 0.4,
+                        fill: true,
+                        pointRadius: 5,
+                        pointHoverRadius: 7,
+                        pointBackgroundColor: '#2B6CB0',
+                        pointBorderColor: '#fff',
+                        pointBorderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            ticks: {
+                                callback: function(value) {
+                                    return '$' + value.toLocaleString();
+                                }
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            display: false
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    return 'Revenue: $' + context.parsed.y.toLocaleString();
+                                }
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateTopEventsTable(topEvents) {
+            const tbody = document.querySelector('#topEventsTable tbody');
+            const footer = document.getElementById('topEventsFooter');
+            
+            if (!topEvents || topEvents.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="6" class="text-center">No data available</td></tr>';
+                footer.style.display = 'none';
+                return;
+            }
+
+            let totalTickets = 0;
+            let totalRevenue = 0;
+
+            tbody.innerHTML = topEvents.map((event, index) => {
+                const ticketsSold = event.ticketsSold || 0;
+                const revenue = event.revenue || 0;
+                totalTickets += ticketsSold;
+                totalRevenue += revenue;
+
+                const badgeClass = index === 0 ? 'bg-warning text-dark' : 'bg-secondary';
+                const categoryBadge = event.categoryName ? `<span class="badge bg-primary">${event.categoryName}</span>` : '<span class="badge bg-secondary">No Category</span>';
+                const eventDate = event.eventDate ? new Date(event.eventDate).toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : 'N/A';
+
+                return `
+                    <tr>
+                        <td><span class="badge ${badgeClass}">${index + 1}</span></td>
+                        <td><strong>${event.eventName}</strong></td>
+                        <td>${categoryBadge}</td>
+                        <td>${eventDate}</td>
+                        <td class="text-center">${ticketsSold.toLocaleString()}</td>
+                        <td class="text-end text-success fw-bold">$${revenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}</td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Update footer
+            document.getElementById('total-tickets-sold').textContent = totalTickets.toLocaleString();
+            document.getElementById('total-revenue-footer').textContent = '$' + totalRevenue.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+            footer.style.display = '';
+        }
+
+        function refreshData() {
+            loadAnalytics();
+            // Show notification
+            const notification = document.createElement('div');
+            notification.className = 'alert alert-success alert-dismissible fade show position-fixed';
+            notification.style.cssText = 'top: 20px; right: 20px; z-index: 9999; min-width: 300px;';
+            notification.innerHTML = 'Data refreshed successfully!<button type="button" class="btn-close" data-bs-dismiss="alert"></button>';
+            document.body.appendChild(notification);
+            setTimeout(() => notification.remove(), 3000);
+        }
+
+        function exportToExcel() {
+            alert('Excel export functionality will be implemented soon!');
+        }
+
+        function exportToPDF() {
+            alert('PDF export functionality will be implemented soon!');
+        }
+
+        // Load analytics on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadAnalytics();
+        });
+    </script>
+}

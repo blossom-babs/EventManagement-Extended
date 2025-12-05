@@ -1,0 +1,130 @@
+@model VirtualEventTicketingSystem.Models.ViewModels.Dashboard
+
+@{
+    ViewData["Title"] = "Dashboard";
+}
+
+@* <div class="text-center"> *@
+@*     <h1 class="display-4">Dashboard</h1> *@
+@*     <p>Welcome to the Virtual Event Ticketing System Dashboard</p> *@
+@*      *@
+@*     <div class="row mt-4"> *@
+@*         <div class="col-md-4"> *@
+@*             <div class="card"> *@
+@*                 <div class="card-body"> *@
+@*                     <h5 class="card-title">Events</h5> *@
+@*                     <p class="card-text">Manage your events</p> *@
+@*                     <a href="@Url.Action("Index", "Event")" class="btn btn-primary">View Events</a> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-4"> *@
+@*             <div class="card"> *@
+@*                 <div class="card-body"> *@
+@*                     <h5 class="card-title">Categories</h5> *@
+@*                     <p class="card-text">Manage event categories</p> *@
+@*                     <a href="@Url.Action("Index", "Category")" class="btn btn-primary">View Categories</a> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*         <div class="col-md-4"> *@
+@*             <div class="card"> *@
+@*                 <div class="card-body"> *@
+@*                     <h5 class="card-title">Purchases</h5> *@
+@*                     <p class="card-text">View purchase history</p> *@
+@*                     <a href="@Url.Action("Index", "Purchase")" class="btn btn-primary">View Purchases</a> *@
+@*                 </div> *@
+@*             </div> *@
+@*         </div> *@
+@*     </div> *@
+@* </div> *@
+
+<main class="container">
+  <section class="section-head">
+    <h2>Event Overview</h2>
+    <p class="section-sub">Quick snapshot of your system</p>
+  </section>
+
+  <!-- KPI cards -->
+  <section class="grid" style="grid-template-columns:repeat(auto-fit,minmax(200px,1fr));">
+    <div class="card">
+      <h3 class="card-title">Total Events</h3>
+      <div style="font-size:2rem;font-weight:800;">@Model.TotalEvents</div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Categories</h3>
+      <div style="font-size:2rem;font-weight:800;">@Model.TotalCategories</div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Low Tickets (&lt; 5)</h3>
+      <div style="font-size:2rem;font-weight:800;color:#B83280;">@Model.LowTicketEvents</div>
+    </div>
+    <div class="card">
+      <h3 class="card-title">Purchases</h3>
+      <div style="font-size:2rem;font-weight:800;">@Model.TotalPurchases</div>
+    </div>
+  </section>
+
+  <!-- Low inventory table -->
+  <section style="margin-top:1.5rem;">
+    <div class="section-head"><h2>Events Running Low</h2></div>
+    @if (Model.LowInventory.Any())
+    {
+      <div class="card" style="overflow:auto;">
+        <table class="table">
+          <thead>
+            <tr>
+              <th>Event</th><th>Category</th><th>Date</th>
+              <th>Available</th><th>Price</th><th></th>
+            </tr>
+          </thead>
+          <tbody>
+          @foreach (var e in Model.LowInventory)
+          {
+            <tr>
+              <td>@e.Name</td>
+              <td><span class="chip">@e.Category</span></td>
+              <td>@e.Date.ToString("MMM d, yyyy")</td>
+              <td><strong>@e.AvailableTickets</strong></td>
+              <td>$@e.TicketPrice.ToString("F2")</td>
+              <td><a class="btn btn-primary" href="/Events/Edit/@e.Id">Restock / Edit</a></td>
+            </tr>
+          }
+          </tbody>
+        </table>
+      </div>
+    }
+    else
+    {
+      <div class="empty">No events are low on tickets 🎉</div>
+    }
+  </section>
+
+  <!-- Optional: recent purchases -->
+  @if (Model.RecentPurchases.Any()) {
+    <section style="margin-top:1.5rem;">
+      <div class="section-head"><h2>Recent Purchases</h2></div>
+      <div class="card" style="overflow:auto;">
+        <table class="table">
+          <thead>
+            <tr><th>Date</th><th>Event</th><th>Qty</th><th>Total</th><th>Guest</th></tr>
+          </thead>
+          <tbody>
+            @foreach (var p in Model.RecentPurchases)
+            {
+              <tr>
+                <td>@p.PurchaseDate.ToString("MMM d, yyyy")</td>
+                <td>@p.EventName</td>
+                <td>@p.Quantity</td>
+                <td>$@p.Total.ToString("F2")</td>
+                <td>@p.GuestName</td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+</main>
+
+

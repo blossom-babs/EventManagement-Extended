@@ -1,0 +1,183 @@
+@model Purchase
+
+@{
+    ViewData["Title"] = "Purchase Tickets";
+    var available = Model.Event?.AvailableTickets ?? 0;
+    var price = Model.Event?.TicketPrice ?? 0m;
+    var canBuy = available > 0;
+}
+
+<main class="container py-3">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0">Purchase Tickets</h2>
+    <a asp-controller="Event" asp-action="Details" asp-route-id="@Model.EventId" class="btn btn-outline-secondary">Back to Event</a>
+  </div>
+
+  @if (Model.Event == null)
+  {
+    <div class="alert alert-danger">This event could not be found.</div>
+  }
+  else
+  {
+    <!-- Event header card -->
+    <div class="card mb-3">
+      <div class="card-body">
+        <div class="d-flex flex-column flex-md-row justify-content-between gap-3">
+          <div>
+            <h4 class="mb-1">@Model.Event.Name</h4>
+            <div class="text-muted mb-2">@Model.Event.Description</div>
+            <div class="d-flex flex-wrap gap-2">
+              <span class="badge rounded-pill bg-secondary-subtle text-secondary-emphasis">@((Model.Event.Category?.Name) ?? "No Category")</span>
+              <span class="badge bg-light text-dark border">@Model.Event.StartDate.ToString("MMM dd, yyyy") - @Model.Event.EndDate?.ToString("MMM dd, yyyy")</span>
+              <span class="badge bg-light text-dark border">@((Model.Event.Time?.ToString("hh\\:mm tt")) ?? "No time")</span>
+              <span class="badge bg-light text-dark border">Price: $@price.ToString("F2")</span>
+              <span class="badge @(available < 5 ? "bg-danger" : available < 20 ? "bg-warning text-dark" : "bg-success")">
+                @available left
+              </span>
+            </div>
+          </div>
+          <div class="align-self-start">
+            <span class="badge @(Model.Event.Status == "Active" ? "bg-success" : Model.Event.Status == "Sold Out" ? "bg-danger" : "bg-secondary")">
+              @(Model.Event.Status ?? "Active")
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Purchase form -->
+    <form asp-action="Create" method="post" id="purchaseForm" novalidate>
+      @Html.AntiForgeryToken()
+      <input type="hidden" asp-for="EventId" />
+
+      <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none" id="summary"></div>
+
+      <div class="row g-3">
+        <!-- Left: buyer info -->
+        <div class="col-12 col-lg-7">
+          <div class="card">
+            <div class="card-body">
+
+              <div class="row g-3">
+                <div class="col-12 col-md-6">
+                  <label asp-for="GuestName" class="form-label">Full name <span class="text-danger">*</span></label>
+                  <input asp-for="GuestName" class="form-control" autocomplete="name" />
+                  <span asp-validation-for="GuestName" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label asp-for="GuestEmail" class="form-label">Email <span class="text-danger">*</span></label>
+                  <input asp-for="GuestEmail" type="email" class="form-control" autocomplete="email" />
+                  <span asp-validation-for="GuestEmail" class="text-danger"></span>
+                </div>
+
+                <div class="col-12 col-md-6">
+                  <label asp-for="TicketQuantity" class="form-label">Number of tickets <span class="text-danger">*</span></label>
+                  <div class="input-group">
+                    <button class="btn btn-outline-secondary" type="button" onclick="stepQty(-1)">–</button>
+                    <input asp-for="TicketQuantity" type="number" class="form-control text-center" id="qty"
+                           min="1" max="@available" value="@(Model.TicketQuantity == 0 ? 1 : Model.TicketQuantity)" />
+                    <button class="btn btn-outline-secondary" type="button" onclick="stepQty(1)">+</button>
+                  </div>
+                  <div class="form-text">Max @available ticket@(available == 1 ? "" : "s") available.</div>
+                  <span asp-validation-for="TicketQuantity" class="text-danger"></span>
+                </div>
+
+                <div class="col-12">
+                  <div class="alert alert-info d-flex align-items-center py-2 mb-0">
+                    <i class="bi bi-shield-check me-2"></i>
+                    <small> This purchase will be linked to your account: <strong>@User.Identity!.Name</strong>
+                    </small>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+            <div class="card-footer d-flex gap-2 justify-content-end">
+              <a asp-controller="Event" asp-action="Details" asp-route-id="@Model.EventId" class="btn btn-outline-secondary">Cancel</a>
+              <button type="submit" class="btn btn-success btn-lg" id="submitBtn" @(canBuy ? null : "disabled")>
+                Purchase Tickets
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- order summary -->
+        <div class="col-12 col-lg-5">
+          <div class="card">
+            <div class="card-header">
+              <strong>Order Summary</strong>
+            </div>
+            <div class="card-body">
+              <div class="d-flex justify-content-between">
+                <span>Price per ticket</span>
+                <span>$<span id="priceEach">@price.ToString("F2")</span></span>
+              </div>
+              <div class="d-flex justify-content-between">
+                <span>Quantity</span>
+                <span><span id="qtyLabel">1</span></span>
+              </div>
+              <hr />
+              <div class="d-flex justify-content-between fs-5">
+                <strong>Total</strong>
+                <strong>$<span id="total">@(price.ToString("F2"))</span></strong>
+              </div>
+              @if (!canBuy)
+              {
+                <div class="alert alert-danger mt-3 mb-0">
+                  Sold out — no tickets available.
+                </div>
+              }
+            </div>
+          </div>
+
+          <div class="text-muted small mt-2">
+            By purchasing, you agree to our terms. Need help? Contact support.
+          </div>
+        </div>
+      </div>
+    </form>
+  }
+
+    </main>
+
+@section Scripts {
+  @{ await Html.RenderPartialAsync("_ValidationScriptsPartial"); }
+  <script>
+   
+    (function(){
+      const price = parseFloat(document.getElementById('priceEach')?.textContent || "0");
+      const max = parseInt('@available', 10) || 0;
+      const qtyInput = document.getElementById('qty');
+      const qtyLabel = document.getElementById('qtyLabel');
+      const totalEl = document.getElementById('total');
+      const submitBtn = document.getElementById('submitBtn');
+
+      function clamp(val) {
+        if (isNaN(val) || val < 1) return 1;
+        if (max && val > max) return max;
+        return val;
+      }
+      function update() {
+        if (!qtyInput || !qtyLabel || !totalEl) return;
+        let q = clamp(parseInt(qtyInput.value, 10));
+        qtyInput.value = q;
+        qtyLabel.textContent = q;
+        const total = (q * price).toFixed(2);
+        totalEl.textContent = total;
+        if (submitBtn) submitBtn.disabled = (max === 0);
+      }
+      window.stepQty = function(delta){
+        if (!qtyInput) return;
+        qtyInput.value = clamp((parseInt(qtyInput.value || "1", 10) || 1) + delta);
+        update();
+      }
+
+      qtyInput?.addEventListener('input', update);
+      document.addEventListener('DOMContentLoaded', update);
+      update();
+
+     
+    })();
+  </script>
+}

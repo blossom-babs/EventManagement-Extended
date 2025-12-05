@@ -1,0 +1,118 @@
+@model VirtualEventTicketingSystem.Models.ViewModels.ProfileViewModel
+@{
+    ViewData["Title"] = "Change your account settings";
+}
+
+<div class="container mt-4">
+    <h2>Change your account settings</h2>
+    <hr />
+
+    <div class="row">
+        <!-- Left Navigation Sidebar -->
+        <div class="col-md-3">
+            <div class="list-group">
+                <a asp-area="Identity" asp-page="/Account/Manage/Index" class="list-group-item list-group-item-action active" aria-current="true">
+                    Profile
+                </a>
+                <a asp-area="Identity" asp-page="/Account/Manage/Email" class="list-group-item list-group-item-action">Email</a>
+                <a asp-area="Identity" asp-page="/Account/Manage/ChangePassword" class="list-group-item list-group-item-action">Password</a>
+                <a asp-area="Identity" asp-page="/Account/Manage/TwoFactorAuthentication" class="list-group-item list-group-item-action">Two-factor authentication</a>
+                <a asp-area="Identity" asp-page="/Account/Manage/PersonalData" class="list-group-item list-group-item-action">Personal data</a>
+            </div>
+        </div>
+
+        <!-- Right Content Area -->
+        <div class="col-md-9">
+            <h4>Profile</h4>
+            
+            @if (TempData["Error"] != null)
+            {
+                <div class="alert alert-danger alert-dismissible fade show" role="alert">
+                    <strong>Error:</strong> @TempData["Error"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+            
+            @if (TempData["Success"] != null)
+            {
+                <div class="alert alert-success alert-dismissible fade show" role="alert">
+                    @TempData["Success"]
+                    <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+                </div>
+            }
+
+            <form asp-action="Index" method="post" enctype="multipart/form-data">
+                <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+                <!-- Username Field -->
+                <div class="mb-3">
+                    <label asp-for="UserName" class="form-label">Username</label>
+                    <input asp-for="UserName" class="form-control" />
+                    <span asp-validation-for="UserName" class="text-danger"></span>
+                    <small class="text-muted">You can change your username here.</small>
+                </div>
+
+                <!-- Full Name Field -->
+                <div class="mb-3">
+                    <label asp-for="FullName" class="form-label">Full Name</label>
+                    <input asp-for="FullName" class="form-control" />
+                    <span asp-validation-for="FullName" class="text-danger"></span>
+                </div>
+
+                <!-- Email Field -->
+                <div class="mb-3">
+                    <label asp-for="Email" class="form-label">Email</label>
+                    <input asp-for="Email" class="form-control" readonly />
+                    <small class="text-muted">Email address cannot be changed from this page.</small>
+                </div>
+
+                <!-- Phone Number Field -->
+                <div class="mb-3">
+                    <label asp-for="PhoneNumber" class="form-label">Phone Number</label>
+                    <input asp-for="PhoneNumber" class="form-control" />
+                    <span asp-validation-for="PhoneNumber" class="text-danger"></span>
+                    <small class="text-muted">Changes: 0</small>
+                </div>
+
+                <!-- Profile Picture Section -->
+                <div class="mb-3">
+                    <label class="form-label">Profile Picture</label>
+                    <div class="mb-2">
+                        @if (!string.IsNullOrEmpty(Model.ProfilePictureUrl))
+                        {
+                            <img src="@Model.ProfilePictureUrl" alt="Profile Picture" 
+                                 class="img-thumbnail rounded-circle" 
+                                 style="width: 100px; height: 100px; object-fit: cover;" />
+                        }
+                        else
+                        {
+                            <div class="img-thumbnail rounded-circle d-inline-flex align-items-center justify-content-center" 
+                                 style="width: 100px; height: 100px; background-color: #e9ecef;">
+                                <i class="fas fa-user fa-2x text-muted"></i>
+                            </div>
+                        }
+                    </div>
+                    <input type="file" name="profilePicture" accept="image/*" class="form-control" />
+                    <small class="text-muted">Max size: 5MB. Supported formats: JPEG, PNG, GIF, WebP</small>
+                </div>
+
+                <!-- Date of Birth Field -->
+                <div class="mb-3">
+                    <label asp-for="DateOfBirth" class="form-label">Date of Birth</label>
+                    <input asp-for="DateOfBirth" type="date" class="form-control" />
+                    <span asp-validation-for="DateOfBirth" class="text-danger"></span>
+                </div>
+
+                <!-- Save Button -->
+                <div class="mb-3">
+                    <button type="submit" class="btn btn-primary btn-lg">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}
+

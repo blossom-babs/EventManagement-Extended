@@ -1,0 +1,89 @@
+@model List<Category>
+
+@{
+    ViewData["Title"] = "Categories";
+    var count = Model?.Count ?? 0;
+}
+
+<main class="container py-3">
+  <!-- Page header -->
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h2 class="mb-0">Categories</h2>
+      <small class="text-muted">@count categor@(count == 1 ? "y" : "ies")</small>
+    </div>
+    <a asp-action="Create" class="btn btn-primary">
+      <i class="bi bi-plus-lg me-1"></i>Create Category
+    </a>
+  </div>
+
+  @if (TempData["Success"] != null) {
+    <div class="alert alert-success">@TempData["Success"]</div>
+  }
+  @if (TempData["Error"] != null) {
+    <div class="alert alert-danger">@TempData["Error"]</div>
+  }
+
+  @if (Model != null && Model.Any())
+  {
+    <div class="table-responsive">
+      <table class="table table-striped table-hover align-middle">
+        <thead class="table-dark">
+          <tr>
+            <th class="text-nowrap">#</th>
+            <th>Name</th>
+            <th>Description</th>
+            <th class="text-nowrap">Events</th>
+            <th class="text-end text-nowrap">Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          @{
+            var i = 1;
+          }
+          @foreach (var c in Model)
+          {
+            var eventsCount = c.Events?.Count ?? 0;
+            <tr>
+              <td>@i</td>
+              <td class="fw-semibold">@c.Name</td>
+              <td class="text-muted">
+                @if (!string.IsNullOrWhiteSpace(c.Description))
+                {
+                  @c.Description
+                }
+                else
+                {
+                  <span class="text-body-secondary">—</span>
+                }
+              </td>
+              <td>
+                <span class="badge @(eventsCount == 0 ? "bg-secondary" : eventsCount < 5 ? "bg-warning text-dark" : "bg-success")">
+                  @eventsCount
+                </span>
+              </td>
+              <td class="text-end">
+                <div class="btn-group btn-group-sm" role="group" aria-label="Actions for @c.Name">
+                  <a asp-action="Details" asp-route-id="@c.CategoryId" class="btn btn-outline-secondary">Details</a>
+                  <a asp-action="Edit" asp-route-id="@c.CategoryId" class="btn btn-outline-warning">Edit</a>
+                  <a asp-action="Delete" asp-route-id="@c.CategoryId" class="btn btn-outline-danger">Delete</a>
+                </div>
+              </td>
+            </tr>
+            i++;
+          }
+        </tbody>
+      </table>
+    </div>
+  }
+  else
+  {
+    <div class="text-center py-5 border rounded-3 bg-light">
+      <h4 class="mb-2">No Categories Found!</h4>
+      <p class="text-muted mb-3">Create your first category to get started.</p>
+      <a asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Create Category
+      </a>
+    </div>
+  }
+</main>

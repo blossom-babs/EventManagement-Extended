@@ -1,0 +1,252 @@
+﻿@using Microsoft.AspNetCore.Identity
+@inject SignInManager<VirtualEventTicketingSystem.Models.ApplicationUser> SignInManager
+@inject UserManager<VirtualEventTicketingSystem.Models.ApplicationUser> UserManager
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>@ViewData["Title"] - VirtualEventTicketingSystem</title>
+    <script type="importmap"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="~/lib/bootstrap/dist/css/bootstrap.min.css"/>
+    <link rel="stylesheet" href="~/css/site.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="~/VirtualEventTicketingSystem.styles.css" asp-append-version="true"/>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.1/css/all.min.css" integrity="sha512-2SwdPD6INVrV/lHTZbO2nodKhrnDdJK9/kg2XD1r9uGqPo1cUbujc+IYdlYdEErWNu69gVcYgdxlmVmzTWnetw==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+</head>
+<body class="d-flex flex-column min-vh-100">
+<header>
+    <nav class="navbar navbar-expand-sm navbar-toggleable-sm navbar-light bg-white border-bottom box-shadow">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-area="" asp-controller="Home" asp-action="Index">
+                <i class="fas fa-home"></i> Virtual Event Ticketing
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse" aria-controls="navbarSupportedContent"
+                    aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                <ul class="navbar-nav ms-auto">
+                    @* Show My Dashboard for all logged-in users *@
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Dashboard" asp-action="Index">
+                                <i class="fas fa-tachometer-alt" style="color: #2563eb;"></i> My Dashboard
+                            </a>
+                        </li>
+                    }
+                    @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="UserManagement" asp-action="Index">
+                                <i class="fas fa-users-cog" style="color: #9333ea;"></i> Users
+                            </a>
+                        </li>
+                    } 
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Event" asp-action="Index">
+                            <i class="fas fa-calendar-alt" style="color: #16a34a;"></i> Events
+                        </a>
+                    </li>
+                    
+                    @* Show Categories only for Admin *@
+                    @if (SignInManager.IsSignedIn(User) && User.IsInRole("Admin"))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Category" asp-action="Index">
+                                <i class="fas fa-tags" style="color: #ea580c;"></i> Categories
+                            </a>
+                        </li>
+                    }
+                    
+                    @* Show Purchases for logged-in users *@
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-area="" asp-controller="Purchase" asp-action="Index">
+                                <i class="fas fa-shopping-cart" style="color: #7c3aed;"></i> Purchases
+                            </a>
+                        </li>
+                    }
+                    
+                    <li class="nav-item">
+                        <a class="nav-link text-dark" asp-area="" asp-controller="Home" asp-action="About">
+                            <i class="fas fa-info-circle" style="color: #0891b2;"></i> About
+                        </a>
+                    </li>
+                </ul>
+                
+                @* Search Section *@
+                <form class="d-flex me-3" id="nav-search-form" method="get" asp-controller="Home" asp-action="Search">
+                    <div class="input-group">
+                        <input class="form-control form-control-sm" type="search" id="nav-search-input" name="q" placeholder="Search events, profile..." aria-label="Search" style="width: 200px;">
+                        <button class="btn btn-outline-secondary btn-sm" type="submit" id="nav-search-btn" style="border-color: #e5e7eb; background-color: transparent;">
+                            <i class="fas fa-search" style="color: #64748b;"></i>
+                        </button>
+                    </div>
+                </form>
+                
+                @* Authentication Section *@
+                <ul class="navbar-nav">
+                    @if (SignInManager.IsSignedIn(User))
+                    {
+                        var currentUser = await UserManager.GetUserAsync(User);
+                        var profilePictureUrl = currentUser?.ProfilePictureUrl;
+                        <li class="nav-item dropdown">
+                            <a class="nav-link dropdown-toggle d-flex align-items-center" href="#" id="userDropdown" role="button" data-bs-toggle="dropdown" aria-expanded="false">
+                                @if (!string.IsNullOrEmpty(profilePictureUrl))
+                                {
+                                    <img src="@profilePictureUrl" alt="Profile" class="rounded-circle me-2" style="width: 32px; height: 32px; object-fit: cover;" />
+                                }
+                                else
+                                {
+                                    <i class="fas fa-user-circle me-2" style="color: #3b82f6;"></i>
+                                }
+                                <span>@User.Identity!.Name</span>
+                            </a>
+                            <ul class="dropdown-menu dropdown-menu-end" aria-labelledby="userDropdown">
+                                <li>
+                                        <a class="dropdown-item" asp-area="Identity" asp-page="/Account/Manage/Index">
+                                            <i class="fas fa-user" style="color: #3b82f6;"></i> Profile
+                                        </a>
+                                </li>
+                                <li>
+                                    <a class="dropdown-item" asp-controller="Purchase" asp-action="MyPurchases">
+                                        <i class="fas fa-shopping-bag" style="color: #16a34a;"></i> My Purchases
+                                    </a>
+                                </li>
+                                <li><hr class="dropdown-divider"></li>
+                                <li>
+                                    <form asp-controller="Account" asp-action="Logout" method="post" class="d-inline">
+                                        <button type="submit" class="dropdown-item">
+                                            <i class="fas fa-sign-out-alt" style="color: #dc2626;"></i> Logout
+                                        </button>
+                                    </form>
+                                </li>
+                            </ul>
+                        </li>
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Account" asp-action="Login">
+                                <i class="fas fa-sign-in-alt" style="color: #16a34a;"></i> Login
+                            </a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link text-dark" asp-controller="Account" asp-action="Register">
+                                <i class="fas fa-user-plus" style="color: #2563eb;"></i> Register
+                            </a>
+                        </li>
+                    }
+                </ul>
+            </div>
+        </div>
+    </nav>
+</header>
+
+<div class="container flex-grow-1">
+    @* Display TempData messages *@
+    @if (TempData["Success"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show mt-3" role="alert">
+            <i class="fas fa-check-circle"></i> @TempData["Success"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Error"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show mt-3" role="alert">
+            <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    @if (TempData["Info"] != null)
+    {
+        <div class="alert alert-info alert-dismissible fade show mt-3" role="alert">
+            <i class="fas fa-info-circle"></i> @TempData["Info"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+    
+    <main role="main" class="pb-3">
+        @RenderBody()
+    </main>
+</div>
+
+<footer class="border-top footer text-muted mt-auto">
+    <div class="container d-flex flex-column flex-md-row justify-content-between align-items-center gap-2 py-4">
+        <div>&copy; 2025 - Virtual Event Ticketing System</div>
+        <div class="text-md-end">
+            <a asp-area="" asp-controller="Home" asp-action="About">Group 169 - Seyma, Blossom</a>
+        </div>
+    </div>
+</footer>
+
+<script src="~/lib/jquery/dist/jquery.min.js"></script>
+<script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
+<script src="~/js/site.js" asp-append-version="true"></script>
+<style>
+    /* Light hover effect for search button */
+    #nav-search-btn:hover {
+        background-color: #f3f4f6 !important;
+        border-color: #d1d5db !important;
+    }
+    
+    #nav-search-btn:hover i {
+        color: #4b5563 !important;
+    }
+    
+    #nav-search-btn:active,
+    #nav-search-btn:focus {
+        background-color: #f9fafb !important;
+        border-color: #d1d5db !important;
+        box-shadow: 0 0 0 0.2rem rgba(209, 213, 219, 0.25) !important;
+    }
+</style>
+    <script>
+    // Handle search from navigation bar
+    document.addEventListener('DOMContentLoaded', function() {
+        const searchForm = document.getElementById('nav-search-form');
+        const searchInput = document.getElementById('nav-search-input');
+        const searchBtn = document.getElementById('nav-search-btn');
+        
+        if (searchForm && searchInput && searchBtn) {
+            // Handle form submission
+            searchForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                const query = searchInput.value.trim();
+                if (query) {
+                    // Show loading state
+                    searchBtn.disabled = true;
+                    const originalHtml = searchBtn.innerHTML;
+                    searchBtn.innerHTML = '<span class="spinner-border spinner-border-sm" role="status" aria-hidden="true"></span>';
+                    // Navigate to search page
+                    window.location.href = `/Home/Search?q=${encodeURIComponent(query)}`;
+                }
+                return false;
+            });
+            
+            // Handle Enter key (redundant but ensures it works)
+            searchInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    e.preventDefault();
+                    searchForm.dispatchEvent(new Event('submit'));
+                }
+            });
+            
+            // Handle button click
+            searchBtn.addEventListener('click', function(e) {
+                e.preventDefault();
+                searchForm.dispatchEvent(new Event('submit'));
+            });
+        }
+    });
+</script>
+@await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>

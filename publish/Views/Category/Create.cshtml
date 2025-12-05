@@ -1,0 +1,57 @@
+@model Category
+
+@{
+    ViewData["Title"] = "Create Category";
+}
+
+
+<main class="container py-3">
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <h2 class="mb-0">Create Category</h2>
+    <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+  </div>
+
+  <form asp-action="Create" method="post" id="categoryForm" novalidate>
+    @Html.AntiForgeryToken()
+
+    <!-- top-level validation summary -->
+    <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none" id="summary"></div>
+
+    <div class="card">
+      <div class="card-body">
+        <div class="row g-3">
+          <div class="col-12 col-lg-6">
+            <div class="mb-3">
+              <label asp-for="Name" class="form-label">Name <span class="text-danger">*</span></label>
+              <input asp-for="Name" class="form-control" placeholder="e.g., Workshop, Webinar, Concert" />
+              <div class="form-text">Choose a concise, recognizable name.</div>
+              <span asp-validation-for="Name" class="text-danger"></span>
+            </div>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <div class="mb-3">
+              <label asp-for="Description" class="form-label">Description</label>
+              <textarea asp-for="Description" id="desc" class="form-control" rows="5" maxlength="250"></textarea>
+              <div class="d-flex justify-content-between">
+                <div class="form-text">Optional. A short summary helps users filter events.</div>
+                <small class="text-muted"><span id="descCount">0</span>/250</small>
+              </div>
+              <span asp-validation-for="Description" class="text-danger"></span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card-footer d-flex gap-2 justify-content-end">
+        <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+        <button type="submit" class="btn btn-primary">Create</button>
+      </div>
+    </div>
+  </form>
+</main>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

@@ -1,0 +1,124 @@
+@model Category
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<VirtualEventTicketingSystem.Models.ApplicationUser> UserManager
+@{
+    ViewData["Title"] = "Category Details";
+    var evCount = Model?.Events?.Count ?? 0;
+    var currentUserId = UserManager.GetUserId(User);
+    var isAdmin = User.IsInRole("Admin");
+    var isOrganizer = User.IsInRole("Organizer");
+}
+
+<main class="container py-4">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb mb-0">
+      <li class="breadcrumb-item"><a asp-action="Index">Categories</a></li>
+      <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+    </ol>
+  </nav>
+
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div class="d-flex flex-wrap align-items-center gap-2">
+      <h2 class="mb-0">@Model.Name</h2>
+      <span class="badge bg-secondary-subtle text-secondary-emphasis">@evCount event@(evCount == 1 ? "" : "s")</span>
+    </div>
+    <div class="btn-toolbar gap-2">
+      <a asp-action="Edit" asp-route-id="@Model.CategoryId" class="btn btn-outline-primary">Edit</a>
+      <a asp-action="Delete" asp-route-id="@Model.CategoryId" class="btn btn-outline-danger">Delete</a>
+      <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+  </div>
+
+  <!-- Category info -->
+  <div class="card mb-3">
+    <div class="card-body">
+      <h5 class="card-title mb-3">Category Information</h5>
+      <dl class="row mb-0">
+        <dt class="col-sm-3">Name</dt>
+        <dd class="col-sm-9">@Model.Name</dd>
+
+        <dt class="col-sm-3">Description</dt>
+        <dd class="col-sm-9">
+          @if (!string.IsNullOrWhiteSpace(Model.Description)) { @Model.Description }
+          else { <span class="text-body-secondary">No description</span> }
+        </dd>
+
+        <dt class="col-sm-3">Events Count</dt>
+        <dd class="col-sm-9">@evCount</dd>
+      </dl>
+    </div>
+  </div>
+
+  <!-- Events table -->
+  @if (evCount > 0)
+  {
+    <section>
+      <div class="d-flex align-items-center justify-content-between mb-2">
+        <h4 class="mb-0">Events in this Category</h4>
+        <small class="text-muted">Showing @evCount item@(evCount == 1 ? "" : "s")</small>
+      </div>
+
+      <div class="table-responsive">
+        <table class="table table-striped table-hover align-middle">
+          <thead class="table-dark">
+            <tr>
+              <th>Event</th>
+              <th class="text-nowrap">Start Date</th>
+              <th class="text-nowrap">Price</th>
+              <th class="text-nowrap">Available</th>
+              <th class="text-nowrap">Status</th>
+              <th class="text-end text-nowrap">Actions</th>
+            </tr>
+          </thead>
+          <tbody>
+            @foreach (var e in Model.Events.OrderBy(e => e.StartDate))
+            {
+              var low = e.AvailableTickets > 0 && e.AvailableTickets < 5;
+              var warn = e.AvailableTickets >= 5 && e.AvailableTickets < 20;
+              var status = e.Status ?? "Active";
+              var statusBadge = status == "Active" ? "bg-success"
+                               : status == "Sold Out" ? "bg-danger"
+                               : "bg-secondary";
+              <tr>
+                <td class="fw-semibold">@e.Name</td>
+                <td>@e.StartDate.ToString("MMM dd, yyyy")</td>
+                <td>$@e.TicketPrice.ToString("F2")</td>
+                <td>
+                  <span class="badge @(e.AvailableTickets == 0 ? "bg-secondary" : low ? "bg-danger" : warn ? "bg-warning text-dark" : "bg-success")">
+                    @e.AvailableTickets
+                  </span>
+                </td>
+                <td><span class="badge @statusBadge">@status</span></td>
+                <td class="text-end">
+                  <div class="btn-group btn-group-sm" role="group" aria-label="Actions for @e.Name">
+                    <a asp-controller="Event" asp-action="Details" asp-route-id="@e.EventId" class="btn btn-outline-secondary">Details</a>
+                    @{
+                        var canEditDelete = isAdmin || (isOrganizer && e.OrganizerId == currentUserId);
+                    }
+                    @if (canEditDelete)
+                    {
+                        <a asp-controller="Event" asp-action="Edit" asp-route-id="@e.EventId" class="btn btn-outline-primary">Edit</a>
+                        <a asp-controller="Event" asp-action="Delete" asp-route-id="@e.EventId" class="btn btn-outline-danger">Delete</a>
+                    }
+                  </div>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+    </section>
+  }
+  else
+  {
+    <div class="text-center py-5 border rounded-3 bg-light">
+      <p class="lead mb-2">No events found in this category.</p>
+      <p class="text-muted mb-3">Create a new event and assign it to <strong>@Model.Name</strong>.</p>
+      <a asp-controller="Event" asp-action="Create" class="btn btn-primary">
+        <i class="bi bi-plus-lg me-1"></i>Create Event
+      </a>
+    </div>
+  }
+</main>

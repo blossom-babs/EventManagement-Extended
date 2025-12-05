@@ -1,0 +1,129 @@
+
+@model Event
+
+@{
+    ViewData["Title"] = "Edit Event";
+}
+
+<main class="container py-3">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <h2 class="mb-0">Edit Event</h2>
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to List</a>
+    </div>
+
+    <form asp-action="Edit" method="post" novalidate id="eventEditForm">
+        @Html.AntiForgeryToken()
+        <input type="hidden" asp-for="EventId" />
+
+        <div asp-validation-summary="ModelOnly" class="alert alert-danger d-none" id="summary"></div>
+
+        <div class="card">
+            <div class="card-body">
+                <div class="row g-3">
+                    <!-- LEFT -->
+                    <div class="col-12 col-lg-6">
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label">Event name <span class="text-danger">*</span></label>
+                            <input asp-for="Name" class="form-control" placeholder="e.g., Frontend Live Conference" />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Description" class="form-label">Description</label>
+                            <textarea asp-for="Description" class="form-control" rows="5" maxlength="500" id="desc"></textarea>
+                            <div class="d-flex justify-content-between">
+                                <div class="form-text">Update any agenda, speakers, or access info.</div>
+                                <small class="text-muted"><span id="descCount">0</span>/500</small>
+                            </div>
+                            <span asp-validation-for="Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CategoryId" class="form-label">Category <span class="text-danger">*</span></label>
+                            <select asp-for="CategoryId" class="form-select"
+                                    asp-items="@(new SelectList(ViewBag.categories ?? Enumerable.Empty<Category>(), "CategoryId", "Name", Model.CategoryId))">
+                                <option value="">Select a category</option>
+                            </select>
+                            <span asp-validation-for="CategoryId" class="text-danger"></span>
+                        </div>
+
+                    </div>
+
+                    <!-- RIGHT -->
+                    <div class="col-12 col-lg-6">
+                        <div class="row g-3">
+                            <div class="col-12 col-md-6">
+                                <label asp-for="StartDate" class="form-label">Start date <span class="text-danger">*</span></label>
+                                <input asp-for="StartDate" type="date" class="form-control" id="startDate" />
+                                <span asp-validation-for="StartDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label asp-for="EndDate" class="form-label">End date</label>
+                                <input asp-for="EndDate" type="date" class="form-control" id="endDate" />
+                                <div class="form-text">Optional. Must be on/after start date.</div>
+                                <span asp-validation-for="EndDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label asp-for="Time" class="form-label">Start time <span class="text-danger">*</span></label>
+                                <input asp-for="Time" type="time" class="form-control" />
+                                <span asp-validation-for="Time" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label asp-for="Status" class="form-label">Status</label>
+                                <select asp-for="Status" class="form-select">
+                                    <option value="">Select status</option>
+                                    <option value="Active">Active</option>
+                                    <option value="Inactive">Inactive</option>
+                                    <option value="Sold Out">Sold Out</option>
+                                    <option value="Cancelled">Cancelled</option>
+                                </select>
+                                <span asp-validation-for="Status" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label asp-for="TicketPrice" class="form-label">Ticket price ($) <span class="text-danger">*</span></label>
+                                <div class="input-group">
+                                    <span class="input-group-text">$</span>
+                                    <input asp-for="TicketPrice" type="number" step="0.01" min="0" class="form-control" />
+                                </div>
+                                <span asp-validation-for="TicketPrice" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-12 col-md-6">
+                                <label asp-for="AvailableTickets" class="form-label">Available tickets <span class="text-danger">*</span></label>
+                                <input asp-for="AvailableTickets" type="number" min="0" step="1" class="form-control" />
+                                <span asp-validation-for="AvailableTickets" class="text-danger"></span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card-footer d-flex gap-2 justify-content-end">
+                <a asp-action="Index" class="btn btn-outline-secondary">Cancel</a>
+                <button type="submit" class="btn btn-primary">Save Changes</button>
+            </div>
+        </div>
+    </form>
+</main>
+
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+    <script>
+        // Constrain EndDate >= StartDate
+        const start = document.getElementById('startDate');
+        const end = document.getElementById('endDate');
+        function syncEndMin(){
+            if(!start || !end) return;
+            end.min = start.value || "";
+            if (end.value && start.value && end.value < start.value) end.value = start.value;
+        }
+        start?.addEventListener('change', syncEndMin);
+        document.addEventListener('DOMContentLoaded', syncEndMin);
+    </script>
+}

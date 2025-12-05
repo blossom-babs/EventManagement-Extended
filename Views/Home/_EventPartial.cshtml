@@ -1,0 +1,61 @@
+@model List<VirtualEventTicketingSystem.Models.Event>
+
+@if (Model.Any())
+{
+    <section class="grid" aria-label="Featured events">
+        @foreach (var item in Model)
+        {
+            <article class="card">
+                <div class="card-media" aria-hidden="true"></div>
+                <div class="card-meta">
+                    <span class="chip">@(item.Category?.Name ?? "No category")</span>
+                    <span>@item.StartDate.ToString("MMM d, yyyy")</span>
+                </div>
+                <h3 class="card-title">
+                    <a asp-controller="Event" asp-action="Details" asp-route-id="@item.EventId" class="text-decoration-none text-dark" style="cursor: pointer;">
+                        @item.Name
+                    </a>
+                </h3>
+                <p class="text-muted small">@(item.Description?.Length > 100 ? item.Description.Substring(0, 100) + "..." : item.Description)</p>
+                
+                <div class="card-footer">
+                    <div>
+                        <span class="price">$@item.TicketPrice.ToString("F2")</span>
+                        @if (item.AvailableTickets <= 7 && item.AvailableTickets > 0)
+                        {
+                            <span class="badge bg-danger ms-2" id="low-stock-@item.EventId">Only @item.AvailableTickets tickets left!</span>
+                        }
+                        @if (item.AvailableTickets == 0)
+                        {
+                            <span class="badge bg-secondary ms-2">Sold Out</span>
+                        }
+                    </div>
+                    @if (item.AvailableTickets > 0)
+                    {
+                        <button class="btn btn-primary add-to-cart" 
+                                data-event-id="@item.EventId" 
+                                data-event-name="@item.Name"
+                                data-event-price="@item.TicketPrice"
+                                data-available-tickets="@item.AvailableTickets"
+                                aria-label="Add @item.Name to cart">
+                            <i class="fas fa-cart-plus me-1"></i> Add to Cart
+                        </button>
+                    }
+                    else
+                    {
+                        <button class="btn btn-secondary" disabled>
+                            <i class="fas fa-ban me-1"></i> Sold Out
+                        </button>
+                    }
+                </div>
+            </article>
+        }
+    </section>
+}
+else
+{
+    <section class="empty">
+        <p>No events found matching your search.</p>
+    </section>
+}
+

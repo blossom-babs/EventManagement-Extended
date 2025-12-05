@@ -1,0 +1,37 @@
+﻿@model ErrorViewModel
+@{
+    ViewData["Title"] = "Error";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8 text-center">
+            <h1 class="display-1 text-danger">500</h1>
+            <h2 class="display-4">Internal Server Error</h2>
+            <p class="lead">An error occurred while processing your request.</p>
+            
+            @if (Model.ShowRequestId)
+            {
+                <p class="text-muted">
+                    <strong>Request ID:</strong> <code>@Model.RequestId</code>
+                </p>
+            }
+            
+            <div class="alert alert-warning mt-4">
+                <p class="mb-0">
+                    <strong>We're sorry!</strong> Something went wrong on our end. 
+                    Our team has been notified and is working to fix the issue.
+                </p>
+            </div>
+            
+            <div class="mt-4">
+                <a asp-controller="Home" asp-action="Index" class="btn btn-primary btn-lg">
+                    <i class="fas fa-home"></i> Go to Homepage
+                </a>
+                <a href="javascript:history.back()" class="btn btn-secondary btn-lg">
+                    <i class="fas fa-arrow-left"></i> Go Back
+                </a>
+            </div>
+        </div>
+    </div>
+</div>

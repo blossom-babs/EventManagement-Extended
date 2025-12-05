@@ -1,0 +1,91 @@
+@model List<Event>
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<VirtualEventTicketingSystem.Models.ApplicationUser> UserManager
+
+@{
+    var currentUserId = UserManager.GetUserId(User);
+    var isAdmin = User.IsInRole("Admin");
+    var isOrganizer = User.IsInRole("Organizer");
+}
+
+@if(Model.Any())
+{
+    <div class="table-responsive">
+    <table class="table table-striped table-hover">
+            <thead class="table-dark">
+                <tr>
+                    <th class="text-nowrap">#</th>
+                    <th>Name</th>
+                    <th class="text-nowrap">Category</th>
+                    <th class="text-nowrap">Dates</th>
+                    <th class="text-nowrap">Time</th>
+                    <th class="text-nowrap">Price</th>
+                    <th class="text-nowrap">Tickets Left</th>
+                    <th class="text-nowrap">Status</th>
+                    <th class="text-nowrap text-end">Actions</th>
+                </tr>
+            </thead>
+            <tbody>
+            @{
+                int rowNumber = 1;
+            }
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@rowNumber</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.EventId" class="text-decoration-none text-dark fw-bold" style="cursor: pointer;">
+                            @item.Name
+                        </a>
+                    </td>
+                    <td>@(item.Category?.Name ?? "No Category")</td>
+                    <td>
+                        @item.StartDate.ToString("MMM dd, yyyy") - 
+                        @(item.EndDate?.ToString("MMM dd, yyyy") ?? "N/A")
+                    </td>
+                    <td>@(item.Time?.ToString("hh\\:mm tt") ?? "N/A")</td>
+                    <td>$@item.TicketPrice.ToString("F2")</td>
+                    <td>
+                        <span class="badge @(item.AvailableTickets < 5 ? "bg-danger" : item.AvailableTickets < 20 ? "bg-warning" : "bg-success") fs-6">
+                            @item.AvailableTickets
+                        </span>
+                        @if (item.AvailableTickets < 5 && item.AvailableTickets > 0)
+                        {
+                            <span class="text-danger fw-bold ms-1">Hurry!</span>
+                        }
+                    </td>
+                    <td>
+                        <span class="badge @(item.Status == "Active" ? "bg-success" : item.Status == "Sold Out" ? "bg-danger" : "bg-secondary")">
+                            @(item.Status ?? "Active")
+                        </span>
+                    </td>
+                    
+                    <td class="text-end">
+                        <div class="btn-group btn-group-sm" role="group" aria-label="Actions for @item.Name">
+                            <a asp-action="Details" asp-route-id="@item.EventId" class="btn btn-outline-secondary">Details</a>
+                            @{
+                                // Show Edit/Delete buttons only for Admin or Organizer (Organizer only for their own events)
+                                var canEditDelete = isAdmin || (isOrganizer && item.OrganizerId == currentUserId);
+                            }
+                            @if (canEditDelete)
+                            {
+                                <a asp-action="Edit" asp-route-id="@item.EventId" class="btn btn-outline-warning">Edit</a>
+                                <a asp-action="Delete" asp-route-id="@item.EventId" class="btn btn-outline-danger">Delete</a>
+                            }
+                        </div>
+                    </td>
+                </tr>
+                rowNumber++;
+            }
+            </tbody>
+        </table>
+</div>
+
+}
+else
+{
+    <div>
+        <em>No events to display.</em>
+    </div>
+}
+

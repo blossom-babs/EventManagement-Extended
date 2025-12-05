@@ -1,0 +1,54 @@
+@{
+    ViewData["Title"] = "Checkout";
+}
+
+<div class="container my-4">
+    <h2>Checkout</h2>
+    <div id="checkout-content">
+        <p class="text-muted">Loading cart...</p>
+    </div>
+</div>
+
+@Html.AntiForgeryToken()
+
+<script>
+    document.addEventListener('DOMContentLoaded', function() {
+        const cartData = sessionStorage.getItem('checkout');
+        if (!cartData) {
+            document.getElementById('checkout-content').innerHTML = 
+                '<div class="alert alert-warning">Your cart is empty. <a href="/">Continue shopping</a></div>';
+            return;
+        }
+
+        const cart = JSON.parse(cartData);
+        const token = document.querySelector('input[name="__RequestVerificationToken"]')?.value || '';
+        
+        let html = '<form method="post" action="/Purchase/ProcessCheckout" id="checkout-form">';
+        html += '<input type="hidden" name="__RequestVerificationToken" value="' + token + '" />';
+        html += '<div class="row"><div class="col-md-8">';
+        html += '<h4>Order Summary</h4><table class="table"><thead><tr><th>Event</th><th>Price</th><th>Quantity</th><th>Total</th></tr></thead><tbody>';
+        
+        let grandTotal = 0;
+        cart.forEach((item, index) => {
+            const total = item.price * item.quantity;
+            grandTotal += total;
+            html += `<tr>
+                <td>${item.eventName}</td>
+                <td>$${item.price.toFixed(2)}</td>
+                <td>${item.quantity}</td>
+                <td>$${total.toFixed(2)}</td>
+                <input type="hidden" name="Items[${index}].EventId" value="${item.eventId}" />
+                <input type="hidden" name="Items[${index}].Quantity" value="${item.quantity}" />
+            </tr>`;
+        });
+        
+        html += '</tbody></table></div>';
+        html += '<div class="col-md-4"><div class="card"><div class="card-body">';
+        html += '<h5>Total: $<span id="grand-total">' + grandTotal.toFixed(2) + '</span></h5>';
+        html += '<button type="submit" class="btn btn-primary btn-lg w-100 mt-3">Complete Purchase</button>';
+        html += '</div></div></div></div></form>';
+        
+        document.getElementById('checkout-content').innerHTML = html;
+    });
+</script>
+

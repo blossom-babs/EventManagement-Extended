@@ -1,0 +1,118 @@
+﻿@{
+    ViewData["Title"] = "About";
+    var team = new[] {
+        new { Name = "Seyma Sibel Ekinci", Number = "101323633" },
+        new { Name = "Blossom Babalola",           Number = "101606071" }
+    };
+}
+
+<main class="container py-4">
+  <!-- Header -->
+  <div class="d-flex align-items-center justify-content-between mb-3">
+    <div>
+      <h1 class="mb-0">About</h1>
+      <small class="text-muted">Virtual Event Ticketing System • COMP 2139 • Assignment 1</small>
+    </div>
+    <a asp-controller="Home" asp-action="Index" class="btn btn-outline-secondary">
+      <i class="bi bi-house"></i> Home
+    </a>
+  </div>
+
+  <!-- Project overview -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Project Overview</h5>
+      <p class="mb-2">
+        A simple ASP.NET Core MVC app to create, manage, and purchase tickets for virtual events.
+        The project demonstrates CRUD, EF Core with relationships, server- and client-side validation,
+        and a clean Bootstrap-based UI with partials and AJAX filtering.
+      </p>
+      <div class="d-flex flex-wrap gap-2">
+        <span class="badge bg-dark">ASP.NET Core MVC</span>
+        <span class="badge bg-primary">Entity Framework Core</span>
+        <span class="badge bg-info text-dark">Bootstrap 5</span>
+        <span class="badge bg-secondary">Razor Views</span>
+        <span class="badge bg-success">SQL/SQLite</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Team -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Team</h5>
+
+      <div class="row g-3">
+        @foreach (var m in team)
+        {
+          <div class="col-12 col-md-6">
+            <div class="d-flex align-items-center gap-3 p-2 border rounded-3">
+              <!-- Initials avatar -->
+              @{
+                  var initials = string.Join("", m.Name.Split(' ', StringSplitOptions.RemoveEmptyEntries)
+                                  .Take(2)
+                                  .Select(s => char.ToUpperInvariant(s[0])));
+              }
+              <div class="rounded-circle bg-primary text-white d-flex align-items-center justify-content-center"
+                   style="width:52px;height:52px;font-weight:700;">
+                @initials
+              </div>
+
+              <div class="flex-grow-1">
+                <div class="d-flex align-items-center gap-2">
+                  <h6 class="mb-0">@m.Name</h6>
+                </div>
+                <div class="text-muted small">Student #: @m.Number</div>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    </div>
+  </div>
+
+  <!-- Responsibilities / Contributions -->
+  <div class="card mb-4">
+    <div class="card-body">
+      <h5 class="card-title">Responsibilities & Highlights</h5>
+      <div class="row g-3">
+        <div class="col-12 col-lg-6">
+          <ul class="mb-0">
+            <li>Setup ASP.NET Core MVC project  </li>
+              <li>Database schema, migrations, seed data</li>
+            <li> Event Management CRUD </li>
+            <li>Low-ticket alert feature.</li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-6">
+          <ul class="mb-0">
+            <li>Guest Ticket Purchasing flow.</li>
+            <li>Save purchase details (guest info, cost).</li>
+            <li>Event listing page (UI)</li>
+            <li> Homepage + Nav + Footer UI</li>
+          </ul>
+        </div> 
+        <div class="col-12 col-lg-6">
+          <ul class="mb-0">
+            <li>Search & Filtering (title, category, date range</li>
+            <li>Sorting (title, date, price).</li>
+            <li> Dynamic search refreshI</li>
+            <li> Refine UI/UX styling (responsive)</li>
+          </ul>
+        </div>
+        <div class="col-12 col-lg-6">
+          <ul class="mb-0">
+            <li>Purchase Confirmation UI  </li>
+            <li>Footer team details</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer links -->
+  <div class="d-flex flex-wrap gap-2">
+    <a class="btn btn-outline-primary" href="#">View Source (Repo)</a>
+    <a class="btn btn-outline-dark" href="#">Project Report (PDF)</a>
+  </div>
+</main>

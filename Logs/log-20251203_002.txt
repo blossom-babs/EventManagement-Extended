@@ -1,0 +1,733 @@
+2025-12-03 18:55:07.063 [INF] Starting Virtual Event Ticketing System
+2025-12-03 18:55:07.389 [FTL] Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem\Program.cs:line 83
+2025-12-03 18:55:25.319 [INF] Starting Virtual Event Ticketing System
+2025-12-03 18:55:25.501 [FTL] Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem\Program.cs:line 83
+2025-12-03 18:55:38.081 [INF] Starting Virtual Event Ticketing System
+2025-12-03 18:55:38.257 [FTL] Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem\Program.cs:line 83
+2025-12-03 18:55:50.705 [INF] Starting Virtual Event Ticketing System
+2025-12-03 18:55:50.888 [FTL] Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem\Program.cs:line 83
+2025-12-03 18:56:22.003 [INF] Starting Virtual Event Ticketing System
+2025-12-03 18:56:22.181 [FTL] Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem\Program.cs:line 83
+2025-12-03 18:56:37.722 [INF] Starting Virtual Event Ticketing System
+2025-12-03 18:56:37.905 [FTL] Application terminated unexpectedly
+Microsoft.Extensions.Hosting.HostAbortedException: The host was aborted.
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.ThrowHostAborted()
+   at Microsoft.Extensions.Hosting.HostFactoryResolver.HostingListener.OnNext(KeyValuePair`2 value)
+   at System.Diagnostics.DiagnosticListener.Write(String name, Object value)
+   at System.Diagnostics.DiagnosticSource.Write[T](String name, T value)
+   at Microsoft.Extensions.Hosting.HostBuilder.ResolveHost(IServiceProvider serviceProvider, DiagnosticListener diagnosticListener)
+   at Microsoft.Extensions.Hosting.HostApplicationBuilder.Build()
+   at Microsoft.AspNetCore.Builder.WebApplicationBuilder.Build()
+   at Program.<Main>$(String[] args) in C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem\Program.cs:line 83
+2025-12-03 18:57:06.461 [INF] Starting Virtual Event Ticketing System
+2025-12-03 18:57:08.494 [INF] Database seeded successfully
+2025-12-03 18:57:08.628 [INF] Now listening on: http://localhost:5274
+2025-12-03 18:57:08.635 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 18:57:08.637 [INF] Hosting environment: Development
+2025-12-03 18:57:08.638 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 18:57:09.248 [WRN] Failed to determine the https port for redirect.
+2025-12-03 18:57:09.782 [INF] HTTP GET / responded 200 in 542.5748 ms
+2025-12-03 18:57:09.819 [INF] HTTP GET /lib/bootstrap/dist/css/bootstrap.min.css responded 304 in 5.5432 ms
+2025-12-03 18:57:09.819 [INF] HTTP GET /VirtualEventTicketingSystem.styles.css responded 304 in 9.4993 ms
+2025-12-03 18:57:09.819 [INF] HTTP GET /css/site.css responded 304 in 8.6653 ms
+2025-12-03 18:57:09.820 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 304 in 0.3052 ms
+2025-12-03 18:57:09.819 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 304 in 0.5989 ms
+2025-12-03 18:57:09.824 [INF] HTTP GET /js/site.js responded 304 in 0.3247 ms
+2025-12-03 18:57:16.576 [INF] HTTP GET /Event responded 200 in 147.3879 ms
+2025-12-03 18:57:19.616 [INF] HTTP GET /Event/Edit/1 responded 302 in 15.2387 ms
+2025-12-03 18:57:19.702 [INF] HTTP GET /Account/Login responded 200 in 77.9969 ms
+2025-12-03 18:57:19.732 [INF] HTTP GET /lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js responded 304 in 4.1629 ms
+2025-12-03 18:57:19.732 [INF] HTTP GET /lib/jquery-validation/dist/jquery.validate.min.js responded 304 in 5.0102 ms
+2025-12-03 18:57:30.610 [INF] HTTP GET / responded 200 in 7.6851 ms
+2025-12-03 18:57:34.094 [INF] HTTP GET /Event responded 200 in 8.2218 ms
+2025-12-03 18:57:36.857 [INF] HTTP GET /Event/Delete/1 responded 302 in 4.6971 ms
+2025-12-03 18:57:36.873 [INF] HTTP GET /Account/Login responded 200 in 9.2201 ms
+2025-12-03 18:57:40.717 [INF] HTTP GET /Account/Login responded 200 in 3.5740 ms
+2025-12-03 18:57:47.733 [INF] Login attempt for user: seymasibel.ekinci@georgebrown.ca
+2025-12-03 18:57:47.891 [INF] User seymasibel.ekinci@georgebrown.ca (ID: 8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31, Username: seyma) logged in successfully from ::1
+2025-12-03 18:57:47.898 [INF] User seymasibel.ekinci@georgebrown.ca (Username: seyma) logged in successfully
+2025-12-03 18:57:47.918 [INF] HTTP POST /Account/Login responded 302 in 211.6573 ms
+2025-12-03 18:57:47.931 [INF] Login attempt for user: seymasibel.ekinci@georgebrown.ca
+2025-12-03 18:57:48.000 [INF] User seymasibel.ekinci@georgebrown.ca (ID: 8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31, Username: seyma) logged in successfully from ::1
+2025-12-03 18:57:48.005 [INF] User seymasibel.ekinci@georgebrown.ca (Username: seyma) logged in successfully
+2025-12-03 18:57:48.009 [INF] HTTP POST /Account/Login responded 302 in 81.4879 ms
+2025-12-03 18:57:48.061 [INF] HTTP GET / responded 200 in 44.3873 ms
+2025-12-03 18:57:48.085 [INF] HTTP GET /uploads/8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31_506ba0ef-7ae7-418b-bada-59338b841780.jpeg responded 304 in 0.2761 ms
+2025-12-03 18:58:04.172 [INF] HTTP GET /Purchase responded 302 in 4.1473 ms
+2025-12-03 18:58:04.201 [INF] HTTP GET /Account/AccessDenied responded 200 in 20.9850 ms
+2025-12-03 18:58:20.920 [INF] HTTP GET / responded 200 in 7.1918 ms
+2025-12-03 18:58:23.576 [INF] HTTP GET /Event/Details/1 responded 200 in 27.0694 ms
+2025-12-03 18:58:31.113 [INF] HTTP GET /Home/About responded 200 in 14.6281 ms
+2025-12-03 18:58:33.305 [INF] HTTP GET / responded 200 in 6.8754 ms
+2025-12-03 18:59:03.463 [INF] HTTP GET /Event/Details/1 responded 200 in 8.1126 ms
+2025-12-03 18:59:07.755 [INF] HTTP GET /Event responded 200 in 8.7242 ms
+2025-12-03 18:59:11.472 [INF] HTTP GET /Event/Details/1 responded 200 in 8.8047 ms
+2025-12-03 18:59:16.787 [INF] HTTP GET /Event/Edit/1 responded 302 in 2.9357 ms
+2025-12-03 18:59:16.798 [INF] HTTP GET /Account/AccessDenied responded 200 in 4.6756 ms
+2025-12-03 18:59:22.648 [INF] HTTP GET /Event/Delete/1 responded 302 in 0.9424 ms
+2025-12-03 18:59:22.661 [INF] HTTP GET /Account/AccessDenied responded 200 in 5.9513 ms
+2025-12-03 18:59:25.560 [INF] HTTP GET / responded 200 in 4.5956 ms
+2025-12-03 18:59:30.904 [INF] HTTP GET /Purchase responded 302 in 2.1635 ms
+2025-12-03 18:59:30.917 [INF] HTTP GET /Account/AccessDenied responded 200 in 6.8042 ms
+2025-12-03 18:59:36.477 [INF] HTTP GET /Event responded 200 in 6.9653 ms
+2025-12-03 18:59:46.873 [INF] HTTP GET /Event responded 200 in 8.6786 ms
+2025-12-03 19:00:39.278 [INF] HTTP GET /Event/Create responded 302 in 1.4323 ms
+2025-12-03 19:00:39.293 [INF] HTTP GET /Account/AccessDenied responded 200 in 5.8060 ms
+2025-12-03 19:00:44.129 [INF] HTTP GET /Event responded 200 in 7.3543 ms
+2025-12-03 19:03:34.280 [INF] Application is shutting down...
+2025-12-03 19:07:38.920 [INF] Starting Virtual Event Ticketing System
+2025-12-03 19:07:41.176 [INF] Database seeded successfully
+2025-12-03 19:07:41.317 [INF] Now listening on: http://localhost:5274
+2025-12-03 19:07:41.325 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 19:07:41.327 [INF] Hosting environment: Development
+2025-12-03 19:07:41.330 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 19:07:41.716 [WRN] Failed to determine the https port for redirect.
+2025-12-03 19:07:42.318 [INF] HTTP GET / responded 200 in 607.2698 ms
+2025-12-03 19:07:42.329 [INF] HTTP GET /uploads/8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31_506ba0ef-7ae7-418b-bada-59338b841780.jpeg responded 304 in 7.7991 ms
+2025-12-03 19:07:45.518 [INF] HTTP GET /Event responded 200 in 164.9982 ms
+2025-12-03 19:07:48.966 [INF] HTTP GET /Event/Details/1 responded 200 in 55.3391 ms
+2025-12-03 19:08:14.358 [INF] Application is shutting down...
+2025-12-03 19:09:35.464 [INF] Starting Virtual Event Ticketing System
+2025-12-03 19:09:37.586 [INF] Database seeded successfully
+2025-12-03 19:09:37.725 [INF] Now listening on: http://localhost:5274
+2025-12-03 19:09:37.733 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 19:09:37.735 [INF] Hosting environment: Development
+2025-12-03 19:09:37.736 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 19:09:38.272 [WRN] Failed to determine the https port for redirect.
+2025-12-03 19:09:38.830 [INF] HTTP GET / responded 200 in 562.3545 ms
+2025-12-03 19:09:42.378 [INF] HTTP GET /Event responded 200 in 177.1464 ms
+2025-12-03 19:09:44.603 [INF] HTTP GET /Event/Create responded 302 in 22.8572 ms
+2025-12-03 19:09:44.634 [INF] HTTP GET /Account/AccessDenied responded 200 in 23.6503 ms
+2025-12-03 19:09:47.595 [INF] HTTP GET / responded 200 in 7.4951 ms
+2025-12-03 19:09:54.640 [INF] HTTP GET /Event responded 200 in 10.1726 ms
+2025-12-03 19:09:55.947 [INF] HTTP GET /Event/Create responded 302 in 5.2227 ms
+2025-12-03 19:09:55.961 [INF] HTTP GET /Account/AccessDenied responded 200 in 6.9574 ms
+2025-12-03 19:10:20.959 [INF] HTTP GET / responded 200 in 6.1533 ms
+2025-12-03 19:10:40.362 [INF] HTTP GET /Dashboard responded 200 in 120.8728 ms
+2025-12-03 19:10:49.485 [INF] Application is shutting down...
+2025-12-03 19:12:59.790 [INF] Starting Virtual Event Ticketing System
+2025-12-03 19:13:01.926 [INF] Database seeded successfully
+2025-12-03 19:13:02.084 [INF] Now listening on: http://localhost:5274
+2025-12-03 19:13:02.092 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 19:13:02.093 [INF] Hosting environment: Development
+2025-12-03 19:13:02.095 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 19:13:02.624 [WRN] Failed to determine the https port for redirect.
+2025-12-03 19:13:03.198 [INF] HTTP GET / responded 200 in 575.0366 ms
+2025-12-03 19:13:05.604 [INF] HTTP GET /Dashboard responded 200 in 211.0288 ms
+2025-12-03 19:13:10.453 [INF] HTTP GET /Event responded 200 in 101.0518 ms
+2025-12-03 19:15:29.182 [INF] HTTP GET /Dashboard responded 200 in 13.2117 ms
+2025-12-03 19:15:32.275 [INF] HTTP GET /Event responded 200 in 8.4881 ms
+2025-12-03 19:15:35.491 [INF] HTTP GET /Event/Details/1 responded 200 in 36.8696 ms
+2025-12-03 19:15:37.564 [INF] HTTP GET /Purchase/Create responded 200 in 63.2921 ms
+2025-12-03 19:15:58.515 [INF] Purchase 1 created by user 8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31 for event 1. Total: $100.00
+2025-12-03 19:15:58.522 [INF] HTTP POST /Purchase/Create responded 302 in 332.7729 ms
+2025-12-03 19:15:58.563 [INF] HTTP GET /Purchase/Confirmation/1 responded 200 in 32.8094 ms
+2025-12-03 19:16:06.336 [INF] HTTP GET /Purchase/Details/1 responded 200 in 25.8695 ms
+2025-12-03 19:17:09.905 [INF] HTTP GET /Dashboard responded 200 in 76.0170 ms
+2025-12-03 19:17:09.948 [INF] HTTP GET /uploads/8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31_506ba0ef-7ae7-418b-bada-59338b841780.jpeg responded 304 in 7.1596 ms
+2025-12-03 19:18:35.447 [INF] Application is shutting down...
+2025-12-03 19:20:18.284 [INF] Starting Virtual Event Ticketing System
+2025-12-03 19:20:20.215 [INF] Database seeded successfully
+2025-12-03 19:20:20.346 [INF] Now listening on: http://localhost:5274
+2025-12-03 19:20:20.356 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 19:20:20.357 [INF] Hosting environment: Development
+2025-12-03 19:20:20.358 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 19:20:20.572 [WRN] Failed to determine the https port for redirect.
+2025-12-03 19:20:21.176 [INF] HTTP GET / responded 200 in 621.6591 ms
+2025-12-03 19:20:21.191 [INF] HTTP GET /VirtualEventTicketingSystem.styles.css responded 304 in 6.8365 ms
+2025-12-03 19:20:24.730 [INF] HTTP GET /Event responded 200 in 146.5492 ms
+2025-12-03 19:20:32.140 [INF] HTTP GET /Dashboard responded 200 in 235.7100 ms
+2025-12-03 19:21:05.479 [INF] HTTP GET /Event responded 200 in 7.7631 ms
+2025-12-03 19:21:08.057 [INF] HTTP GET /Dashboard responded 200 in 32.2791 ms
+2025-12-03 19:21:11.768 [INF] HTTP GET /Purchase responded 302 in 7.0369 ms
+2025-12-03 19:21:11.798 [INF] HTTP GET /Account/AccessDenied responded 200 in 22.3150 ms
+2025-12-03 19:21:13.679 [INF] HTTP GET /Dashboard responded 200 in 14.1411 ms
+2025-12-03 19:21:27.192 [INF] HTTP GET /Purchase responded 302 in 1.8285 ms
+2025-12-03 19:21:27.206 [INF] HTTP GET /Account/AccessDenied responded 200 in 8.6926 ms
+2025-12-03 19:21:31.948 [INF] HTTP GET / responded 200 in 6.3462 ms
+2025-12-03 19:21:38.932 [INF] HTTP GET /Home/About responded 200 in 17.8862 ms
+2025-12-03 19:21:41.760 [INF] HTTP GET /Dashboard responded 200 in 11.9454 ms
+2025-12-03 19:22:04.231 [INF] HTTP GET /Event responded 200 in 6.3627 ms
+2025-12-03 19:22:14.489 [INF] HTTP GET /Event/Details/1 responded 200 in 38.9943 ms
+2025-12-03 19:22:30.294 [INF] Application is shutting down...
+2025-12-03 19:24:57.855 [INF] Starting Virtual Event Ticketing System
+2025-12-03 19:25:00.107 [INF] Database seeded successfully
+2025-12-03 19:25:00.244 [INF] Now listening on: http://localhost:5274
+2025-12-03 19:25:00.251 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 19:25:00.253 [INF] Hosting environment: Development
+2025-12-03 19:25:00.254 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 19:25:00.663 [WRN] Failed to determine the https port for redirect.
+2025-12-03 19:25:01.290 [INF] HTTP GET / responded 200 in 630.2638 ms
+2025-12-03 19:25:06.417 [INF] HTTP GET /Event responded 200 in 159.4302 ms
+2025-12-03 19:25:08.969 [INF] HTTP GET /Dashboard responded 200 in 234.4205 ms
+2025-12-03 19:25:36.817 [INF] HTTP GET /Profile responded 200 in 48.0008 ms
+2025-12-03 19:25:36.856 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 304 in 2.2319 ms
+2025-12-03 19:25:36.856 [INF] HTTP GET /lib/bootstrap/dist/css/bootstrap.min.css responded 304 in 11.7125 ms
+2025-12-03 19:25:36.856 [INF] HTTP GET /css/site.css responded 304 in 2.5940 ms
+2025-12-03 19:25:36.856 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 304 in 2.5949 ms
+2025-12-03 19:25:36.887 [INF] HTTP GET /js/site.js responded 304 in 0.5789 ms
+2025-12-03 19:25:48.276 [INF] HTTP GET /Account/ChangeEmail responded 404 in 34.7420 ms
+2025-12-03 19:25:54.819 [INF] HTTP GET /Account/ChangePassword responded 404 in 10.4724 ms
+2025-12-03 19:26:34.034 [INF] HTTP GET /Event responded 200 in 7.0836 ms
+2025-12-03 19:26:47.439 [INF] HTTP GET /Event/Search responded 200 in 39.6297 ms
+2025-12-03 19:26:50.298 [INF] HTTP GET /Event responded 200 in 9.4022 ms
+2025-12-03 19:26:50.331 [INF] HTTP GET /uploads/8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31_506ba0ef-7ae7-418b-bada-59338b841780.jpeg responded 304 in 0.2902 ms
+2025-12-03 19:26:53.595 [INF] HTTP GET /Event/Search responded 200 in 13.5998 ms
+2025-12-03 19:26:58.870 [INF] HTTP GET /Event/Search responded 200 in 8.9687 ms
+2025-12-03 19:27:46.099 [INF] HTTP GET /Event responded 200 in 11.1853 ms
+2025-12-03 19:27:47.802 [INF] HTTP GET /Event/Details/1 responded 200 in 39.9039 ms
+2025-12-03 19:27:56.538 [INF] HTTP GET /Purchase/Create responded 200 in 199.8142 ms
+2025-12-03 19:27:56.566 [INF] HTTP GET /lib/jquery-validation/dist/jquery.validate.min.js responded 304 in 0.3026 ms
+2025-12-03 19:27:56.567 [INF] HTTP GET /lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js responded 304 in 0.2454 ms
+2025-12-03 19:28:11.284 [INF] Purchase 2 created by user 8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31 for event 1. Total: $250.00
+2025-12-03 19:28:11.296 [INF] HTTP POST /Purchase/Create responded 302 in 576.7076 ms
+2025-12-03 19:28:11.346 [INF] HTTP GET /Purchase/Confirmation/2 responded 200 in 39.3782 ms
+2025-12-03 19:28:16.776 [INF] HTTP GET /Dashboard responded 200 in 46.5381 ms
+2025-12-03 19:28:36.675 [INF] User seyma logged out
+2025-12-03 19:28:36.690 [INF] HTTP POST /Account/Logout responded 302 in 33.3800 ms
+2025-12-03 19:28:36.751 [INF] HTTP GET /Account/Login responded 200 in 50.2075 ms
+2025-12-03 19:29:17.545 [INF] Login attempt for user: admin@virtualeventticketing.com
+2025-12-03 19:29:17.712 [INF] User admin@virtualeventticketing.com (ID: 9042e7e5-16d6-4895-ac5d-00b9c13ba74c, Username: admin@virtualeventticketing.com) logged in successfully from ::1
+2025-12-03 19:29:17.722 [INF] User admin@virtualeventticketing.com (Username: admin@virtualeventticketing.com) logged in successfully
+2025-12-03 19:29:17.727 [INF] HTTP POST /Account/Login responded 302 in 201.4811 ms
+2025-12-03 19:29:17.747 [INF] HTTP GET / responded 200 in 10.0354 ms
+2025-12-03 19:29:23.932 [INF] HTTP GET /Dashboard responded 200 in 108.3260 ms
+2025-12-03 19:29:28.861 [INF] HTTP GET /UserManagement responded 200 in 44.8835 ms
+2025-12-03 19:29:34.049 [INF] HTTP GET /Event responded 200 in 9.5146 ms
+2025-12-03 19:29:36.974 [INF] HTTP GET /Category responded 200 in 49.6657 ms
+2025-12-03 19:29:38.644 [INF] HTTP GET /Purchase responded 200 in 38.3660 ms
+2025-12-03 19:30:02.893 [INF] HTTP GET /Event responded 200 in 60.1533 ms
+2025-12-03 19:30:20.142 [INF] HTTP GET /Event responded 200 in 9.3450 ms
+2025-12-03 19:30:38.611 [INF] HTTP GET /Event responded 200 in 7.4473 ms
+2025-12-03 19:30:40.047 [INF] HTTP GET /Event/Create responded 200 in 144.4660 ms
+2025-12-03 19:30:44.806 [INF] HTTP GET /Purchase responded 200 in 12.3203 ms
+2025-12-03 19:30:57.162 [INF] HTTP GET / responded 200 in 9.3229 ms
+2025-12-03 19:31:00.236 [INF] HTTP GET /Dashboard responded 200 in 11.4140 ms
+2025-12-03 19:31:04.169 [INF] HTTP GET /Purchase responded 200 in 9.3325 ms
+2025-12-03 19:31:17.097 [INF] Application is shutting down...
+2025-12-03 19:34:17.969 [INF] Starting Virtual Event Ticketing System
+2025-12-03 19:34:20.134 [INF] Database seeded successfully
+2025-12-03 19:34:20.275 [INF] Now listening on: http://localhost:5274
+2025-12-03 19:34:20.283 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 19:34:20.286 [INF] Hosting environment: Development
+2025-12-03 19:34:20.287 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 19:34:20.767 [WRN] Failed to determine the https port for redirect.
+2025-12-03 19:34:21.340 [INF] HTTP GET / responded 200 in 577.8655 ms
+2025-12-03 19:34:25.381 [INF] HTTP GET /Purchase responded 200 in 135.2960 ms
+2025-12-03 19:34:27.873 [INF] HTTP GET /Dashboard responded 200 in 198.7364 ms
+2025-12-03 19:34:31.206 [INF] HTTP GET /UserManagement responded 200 in 53.5557 ms
+2025-12-03 19:34:36.264 [INF] HTTP GET /Dashboard responded 200 in 12.7182 ms
+2025-12-03 19:34:49.728 [INF] Application is shutting down...
+2025-12-03 20:12:16.026 [INF] Starting Virtual Event Ticketing System
+2025-12-03 20:12:18.916 [INF] Database seeded successfully
+2025-12-03 20:12:19.089 [INF] Now listening on: http://localhost:5274
+2025-12-03 20:12:19.102 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 20:12:19.104 [INF] Hosting environment: Development
+2025-12-03 20:12:19.106 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 20:12:19.368 [WRN] Failed to determine the https port for redirect.
+2025-12-03 20:12:20.269 [INF] HTTP GET / responded 200 in 909.9036 ms
+2025-12-03 20:12:20.321 [INF] HTTP GET /lib/bootstrap/dist/css/bootstrap.min.css responded 304 in 7.7400 ms
+2025-12-03 20:12:20.321 [INF] HTTP GET /VirtualEventTicketingSystem.styles.css responded 304 in 8.6205 ms
+2025-12-03 20:12:20.321 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 304 in 9.1492 ms
+2025-12-03 20:12:20.322 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 304 in 4.3271 ms
+2025-12-03 20:12:20.321 [INF] HTTP GET /js/site.js responded 304 in 4.8522 ms
+2025-12-03 20:12:20.333 [INF] HTTP GET /css/site.css responded 304 in 0.3627 ms
+2025-12-03 20:12:24.527 [INF] User admin@virtualeventticketing.com logged out
+2025-12-03 20:12:24.541 [INF] HTTP POST /Account/Logout responded 302 in 56.9897 ms
+2025-12-03 20:12:24.658 [INF] HTTP GET /Account/Login responded 200 in 107.3605 ms
+2025-12-03 20:12:24.698 [INF] HTTP GET /lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js responded 304 in 1.2831 ms
+2025-12-03 20:12:24.698 [INF] HTTP GET /lib/jquery-validation/dist/jquery.validate.min.js responded 304 in 7.9482 ms
+2025-12-03 20:12:46.964 [INF] Login attempt for user: organizer@virtualeventticketing.com
+2025-12-03 20:12:47.159 [INF] User organizer@virtualeventticketing.com (ID: 36712cd5-f15f-4473-80c9-c8f27e860032, Username: Organizer) logged in successfully from ::1
+2025-12-03 20:12:47.169 [INF] User organizer@virtualeventticketing.com (Username: Organizer) logged in successfully
+2025-12-03 20:12:47.188 [INF] HTTP POST /Account/Login responded 302 in 256.1438 ms
+2025-12-03 20:12:47.240 [INF] HTTP GET / responded 200 in 39.6686 ms
+2025-12-03 20:12:51.465 [INF] HTTP GET /Dashboard responded 200 in 191.1361 ms
+2025-12-03 20:12:56.589 [INF] HTTP GET /Event responded 200 in 102.7581 ms
+2025-12-03 20:13:02.517 [INF] HTTP GET /Event/Create responded 200 in 135.1826 ms
+2025-12-03 20:22:27.613 [INF] Event Frontend Conference (ID: 2) created
+2025-12-03 20:22:27.619 [INF] HTTP POST /Event/Create responded 302 in 366.3673 ms
+2025-12-03 20:22:27.652 [INF] HTTP GET /Event responded 200 in 18.7234 ms
+2025-12-03 20:22:34.922 [INF] HTTP GET /Event/Search responded 200 in 71.8441 ms
+2025-12-03 20:22:36.623 [INF] HTTP GET /Event/Search responded 200 in 32.4667 ms
+2025-12-03 20:22:58.454 [INF] HTTP GET /Dashboard responded 200 in 83.5793 ms
+2025-12-03 20:27:20.698 [INF] HTTP GET /Event responded 200 in 12.9714 ms
+2025-12-03 20:27:32.707 [INF] HTTP GET /Dashboard responded 200 in 86.3308 ms
+2025-12-03 20:28:34.982 [INF] Application is shutting down...
+2025-12-03 20:28:47.732 [INF] Starting Virtual Event Ticketing System
+2025-12-03 20:28:50.060 [INF] Database seeded successfully
+2025-12-03 20:28:50.217 [INF] Now listening on: http://localhost:5274
+2025-12-03 20:28:50.227 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 20:28:50.228 [INF] Hosting environment: Development
+2025-12-03 20:28:50.230 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 20:28:51.336 [WRN] Failed to determine the https port for redirect.
+2025-12-03 20:28:52.147 [INF] HTTP GET / responded 200 in 814.4971 ms
+2025-12-03 20:28:59.125 [INF] HTTP GET /Account/Login responded 200 in 132.6892 ms
+2025-12-03 20:29:06.031 [INF] Login attempt for user: organizer@virtualeventticketing.com
+2025-12-03 20:29:06.317 [INF] User organizer@virtualeventticketing.com (ID: 36712cd5-f15f-4473-80c9-c8f27e860032, Username: Organizer) logged in successfully from ::1
+2025-12-03 20:29:06.326 [INF] User organizer@virtualeventticketing.com (Username: Organizer) logged in successfully
+2025-12-03 20:29:06.347 [INF] HTTP POST /Account/Login responded 302 in 377.0591 ms
+2025-12-03 20:29:06.391 [INF] HTTP GET / responded 200 in 29.4817 ms
+2025-12-03 20:29:10.078 [INF] HTTP GET /Dashboard responded 200 in 222.7682 ms
+2025-12-03 20:29:23.167 [INF] HTTP GET /Event/MyAnalytics responded 200 in 103.9386 ms
+2025-12-03 20:29:23.545 [INF] HTTP GET /Event/GetAnalyticsData responded 200 in 230.5172 ms
+2025-12-03 20:34:34.306 [INF] Application is shutting down...
+2025-12-03 20:34:39.752 [INF] Starting Virtual Event Ticketing System
+2025-12-03 20:34:42.308 [INF] Database seeded successfully
+2025-12-03 20:34:42.461 [INF] Now listening on: http://localhost:5274
+2025-12-03 20:34:42.471 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 20:34:42.473 [INF] Hosting environment: Development
+2025-12-03 20:34:42.475 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 20:34:43.096 [WRN] Failed to determine the https port for redirect.
+2025-12-03 20:34:43.826 [INF] HTTP GET / responded 200 in 739.3127 ms
+2025-12-03 20:34:47.876 [INF] HTTP GET /Dashboard responded 200 in 392.2396 ms
+2025-12-03 20:34:51.549 [INF] HTTP GET /Event/MyAnalytics responded 200 in 149.8733 ms
+2025-12-03 20:34:51.945 [INF] HTTP GET /Event/GetAnalyticsData responded 200 in 217.8718 ms
+2025-12-03 20:35:26.030 [INF] HTTP GET /Dashboard responded 200 in 16.9013 ms
+2025-12-03 20:35:37.086 [INF] HTTP GET /Event responded 200 in 100.0743 ms
+2025-12-03 20:35:39.448 [INF] HTTP GET /Dashboard responded 200 in 11.8656 ms
+2025-12-03 20:36:28.109 [INF] HTTP POST /Dashboard/UpdateProfile responded 302 in 69.6635 ms
+2025-12-03 20:36:28.138 [INF] HTTP GET /Dashboard responded 200 in 15.9745 ms
+2025-12-03 20:36:34.118 [INF] HTTP GET /Profile responded 200 in 62.4858 ms
+2025-12-03 20:36:45.071 [INF] HTTP POST /Profile responded 302 in 283.4443 ms
+2025-12-03 20:36:45.095 [INF] HTTP GET /Profile responded 200 in 13.8383 ms
+2025-12-03 20:36:45.162 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 200 in 32.0960 ms
+2025-12-03 20:36:48.282 [INF] HTTP GET /Account/ChangeEmail responded 404 in 48.9811 ms
+2025-12-03 20:36:48.310 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 1.8481 ms
+2025-12-03 20:36:55.987 [INF] HTTP GET / responded 200 in 6.6450 ms
+2025-12-03 20:36:56.054 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 0.4618 ms
+2025-12-03 20:37:04.294 [INF] HTTP GET /Purchase/Create responded 200 in 81.5810 ms
+2025-12-03 20:37:04.323 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 0.4032 ms
+2025-12-03 20:37:12.187 [INF] HTTP GET /Dashboard responded 200 in 11.3305 ms
+2025-12-03 20:37:12.223 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 0.5330 ms
+2025-12-03 20:37:15.998 [INF] HTTP GET / responded 200 in 4.7326 ms
+2025-12-03 20:37:16.040 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 0.3457 ms
+2025-12-03 20:37:31.013 [INF] HTTP GET /Dashboard responded 200 in 10.5796 ms
+2025-12-03 20:37:31.061 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 0.4098 ms
+2025-12-03 20:37:35.704 [INF] HTTP GET / responded 200 in 6.0662 ms
+2025-12-03 20:37:35.759 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 0.4436 ms
+2025-12-03 20:38:23.775 [INF] Application is shutting down...
+2025-12-03 20:45:42.303 [INF] Starting Virtual Event Ticketing System
+2025-12-03 20:45:44.770 [INF] Database seeded successfully
+2025-12-03 20:45:44.931 [INF] Now listening on: http://localhost:5274
+2025-12-03 20:45:44.941 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 20:45:44.943 [INF] Hosting environment: Development
+2025-12-03 20:45:44.945 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 20:45:45.519 [WRN] Failed to determine the https port for redirect.
+2025-12-03 20:45:46.139 [INF] HTTP GET / responded 200 in 626.9317 ms
+2025-12-03 20:45:46.168 [INF] HTTP GET /VirtualEventTicketingSystem.styles.css responded 304 in 5.1531 ms
+2025-12-03 20:45:46.181 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 1.0511 ms
+2025-12-03 20:45:58.455 [INF] HTTP GET /Event/Create responded 200 in 375.3612 ms
+2025-12-03 20:46:02.460 [INF] HTTP GET /Dashboard responded 200 in 239.2347 ms
+2025-12-03 20:46:11.513 [INF] HTTP GET /Event/MyAnalytics responded 200 in 73.5489 ms
+2025-12-03 20:46:11.895 [INF] HTTP GET /Event/GetAnalyticsData responded 200 in 213.3203 ms
+2025-12-03 20:46:21.061 [INF] HTTP GET /Purchase responded 302 in 8.7599 ms
+2025-12-03 20:46:21.105 [INF] HTTP GET /Account/AccessDenied responded 200 in 33.2396 ms
+2025-12-03 20:46:24.471 [INF] HTTP GET / responded 200 in 6.1058 ms
+2025-12-03 20:46:33.398 [INF] HTTP GET /Home/Search responded 200 in 49.3299 ms
+2025-12-03 20:49:07.730 [INF] Application is shutting down...
+2025-12-03 20:49:12.995 [INF] Starting Virtual Event Ticketing System
+2025-12-03 20:49:15.545 [INF] Database seeded successfully
+2025-12-03 20:49:15.707 [INF] Now listening on: http://localhost:5274
+2025-12-03 20:49:15.715 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 20:49:15.717 [INF] Hosting environment: Development
+2025-12-03 20:49:15.721 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 20:49:16.208 [WRN] Failed to determine the https port for redirect.
+2025-12-03 20:49:16.802 [INF] HTTP GET / responded 200 in 606.2134 ms
+2025-12-03 20:49:16.834 [INF] HTTP GET /css/site.css responded 304 in 5.2025 ms
+2025-12-03 20:49:16.834 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 304 in 3.2645 ms
+2025-12-03 20:49:16.834 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 4.8971 ms
+2025-12-03 20:49:16.842 [INF] HTTP GET /lib/bootstrap/dist/css/bootstrap.min.css responded 304 in 0.8494 ms
+2025-12-03 20:49:17.103 [INF] HTTP GET /js/site.js responded 304 in 0.4648 ms
+2025-12-03 20:49:17.103 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 304 in 0.4437 ms
+2025-12-03 20:49:26.200 [INF] HTTP GET /Home/Search responded 200 in 222.0539 ms
+2025-12-03 20:49:52.180 [INF] Application is shutting down...
+2025-12-03 20:51:39.722 [INF] Starting Virtual Event Ticketing System
+2025-12-03 20:51:42.356 [INF] Database seeded successfully
+2025-12-03 20:51:42.522 [INF] Now listening on: http://localhost:5274
+2025-12-03 20:51:42.532 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 20:51:42.534 [INF] Hosting environment: Development
+2025-12-03 20:51:42.537 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 20:51:43.892 [WRN] Failed to determine the https port for redirect.
+2025-12-03 20:51:44.702 [INF] HTTP GET / responded 200 in 815.5519 ms
+2025-12-03 20:51:56.412 [INF] HTTP GET /Account/Register responded 200 in 148.2131 ms
+2025-12-03 20:51:56.461 [INF] HTTP GET /lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js responded 304 in 17.4502 ms
+2025-12-03 20:51:56.461 [INF] HTTP GET /lib/jquery-validation/dist/jquery.validate.min.js responded 304 in 18.0014 ms
+2025-12-03 20:52:03.325 [INF] HTTP GET /Home/Search responded 200 in 133.0531 ms
+2025-12-03 20:53:59.311 [INF] Application is shutting down...
+2025-12-03 20:54:39.819 [INF] Starting Virtual Event Ticketing System
+2025-12-03 20:54:42.175 [INF] Database seeded successfully
+2025-12-03 20:54:42.327 [INF] Now listening on: http://localhost:5274
+2025-12-03 20:54:42.337 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 20:54:42.339 [INF] Hosting environment: Development
+2025-12-03 20:54:42.341 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 20:54:42.541 [WRN] Failed to determine the https port for redirect.
+2025-12-03 20:54:43.130 [INF] HTTP GET / responded 200 in 595.1771 ms
+2025-12-03 20:54:47.795 [INF] HTTP GET /Account/Login responded 200 in 116.9988 ms
+2025-12-03 20:54:54.777 [INF] Login attempt for user: organizer@virtualeventticketing.com
+2025-12-03 20:54:55.070 [INF] User organizer@virtualeventticketing.com (ID: 36712cd5-f15f-4473-80c9-c8f27e860032, Username: Organizer) logged in successfully from ::1
+2025-12-03 20:54:55.081 [INF] User organizer@virtualeventticketing.com (Username: Organizer) logged in successfully
+2025-12-03 20:54:55.103 [INF] HTTP POST /Account/Login responded 302 in 383.2098 ms
+2025-12-03 20:54:55.149 [INF] HTTP GET / responded 200 in 33.9355 ms
+2025-12-03 20:54:55.193 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 6.2794 ms
+2025-12-03 20:55:14.618 [INF] HTTP GET /Dashboard responded 200 in 237.9991 ms
+2025-12-03 20:55:21.123 [INF] HTTP GET /Event/MyAnalytics responded 200 in 110.1246 ms
+2025-12-03 20:55:21.552 [INF] HTTP GET /Event/GetAnalyticsData responded 200 in 241.2025 ms
+2025-12-03 20:55:25.798 [INF] HTTP GET /Event responded 200 in 87.1719 ms
+2025-12-03 20:56:08.333 [INF] HTTP GET /Purchase responded 302 in 6.7056 ms
+2025-12-03 20:56:08.377 [INF] HTTP GET /Account/AccessDenied responded 200 in 35.1801 ms
+2025-12-03 20:56:12.822 [INF] HTTP GET /Event responded 200 in 12.1617 ms
+2025-12-03 20:56:18.461 [INF] HTTP GET /Event responded 200 in 12.1922 ms
+2025-12-03 20:56:20.822 [INF] HTTP GET /Event responded 200 in 9.1897 ms
+2025-12-03 20:56:21.739 [INF] HTTP GET /Dashboard responded 200 in 16.1072 ms
+2025-12-03 20:56:23.425 [INF] HTTP GET /Home/About responded 200 in 19.7758 ms
+2025-12-03 20:56:27.654 [INF] HTTP GET /Profile responded 200 in 63.7603 ms
+2025-12-03 20:56:40.325 [INF] HTTP GET /Home/About responded 200 in 6.9483 ms
+2025-12-03 20:56:47.670 [INF] HTTP GET /Profile responded 200 in 8.4827 ms
+2025-12-03 20:56:47.706 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 0.9426 ms
+2025-12-03 20:57:25.156 [INF] HTTP GET / responded 200 in 6.9156 ms
+2025-12-03 20:57:28.692 [INF] HTTP GET /Dashboard responded 200 in 13.2630 ms
+2025-12-03 20:57:31.575 [INF] HTTP GET /Event responded 200 in 8.0625 ms
+2025-12-03 20:57:33.353 [INF] HTTP GET /Purchase responded 302 in 1.5163 ms
+2025-12-03 20:57:33.372 [INF] HTTP GET /Account/AccessDenied responded 200 in 9.5459 ms
+2025-12-03 20:57:41.418 [INF] HTTP GET /Dashboard responded 200 in 15.0352 ms
+2025-12-03 20:57:51.778 [INF] HTTP GET /Event/MyAnalytics responded 200 in 6.3312 ms
+2025-12-03 20:57:51.904 [INF] HTTP GET /Event/GetAnalyticsData responded 200 in 6.1270 ms
+2025-12-03 20:58:03.985 [INF] HTTP GET /Home/Search responded 200 in 45.3985 ms
+2025-12-03 20:58:10.649 [INF] HTTP GET /Event responded 200 in 10.0972 ms
+2025-12-03 20:58:29.923 [INF] Application is shutting down...
+2025-12-03 21:04:13.483 [INF] Starting Virtual Event Ticketing System
+2025-12-03 21:04:16.210 [INF] Database seeded successfully
+2025-12-03 21:04:16.395 [INF] Now listening on: http://localhost:5274
+2025-12-03 21:04:16.405 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 21:04:16.407 [INF] Hosting environment: Development
+2025-12-03 21:04:16.409 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 21:04:16.794 [WRN] Failed to determine the https port for redirect.
+2025-12-03 21:04:17.467 [INF] HTTP GET / responded 200 in 678.8883 ms
+2025-12-03 21:04:17.512 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 12.4494 ms
+2025-12-03 21:04:24.745 [INF] HTTP GET /Home/Search responded 302 in 55.2226 ms
+2025-12-03 21:04:25.017 [INF] HTTP GET /Event responded 200 in 263.2457 ms
+2025-12-03 21:04:38.781 [INF] HTTP GET /Home/Search responded 200 in 72.0998 ms
+2025-12-03 21:04:54.695 [INF] HTTP GET /Home/Search responded 200 in 21.7015 ms
+2025-12-03 21:05:03.633 [INF] HTTP GET /Home/Search responded 302 in 2.0638 ms
+2025-12-03 21:05:03.754 [INF] HTTP GET /Profile responded 200 in 111.0525 ms
+2025-12-03 21:05:12.729 [INF] HTTP GET /Home/Search responded 200 in 12.5797 ms
+2025-12-03 21:05:17.914 [INF] HTTP GET /Event responded 200 in 9.9062 ms
+2025-12-03 21:05:24.116 [INF] Application is shutting down...
+2025-12-03 21:06:42.840 [INF] Starting Virtual Event Ticketing System
+2025-12-03 21:06:45.504 [INF] Database seeded successfully
+2025-12-03 21:06:45.663 [INF] Now listening on: http://localhost:5274
+2025-12-03 21:06:45.674 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 21:06:45.677 [INF] Hosting environment: Development
+2025-12-03 21:06:45.679 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 21:06:46.137 [WRN] Failed to determine the https port for redirect.
+2025-12-03 21:06:46.778 [INF] HTTP GET / responded 200 in 649.6817 ms
+2025-12-03 21:06:53.492 [INF] HTTP GET /Home/Search responded 302 in 190.2425 ms
+2025-12-03 21:06:53.640 [INF] HTTP GET /Event/Details/2 responded 200 in 129.0451 ms
+2025-12-03 21:06:57.790 [INF] HTTP GET /Event responded 200 in 108.7394 ms
+2025-12-03 21:07:03.793 [INF] HTTP GET /Event/Search responded 200 in 28.7267 ms
+2025-12-03 21:07:21.472 [INF] Application is shutting down...
+2025-12-03 21:09:16.572 [INF] Starting Virtual Event Ticketing System
+2025-12-03 21:09:18.650 [INF] Database seeded successfully
+2025-12-03 21:09:18.805 [INF] Now listening on: http://localhost:5274
+2025-12-03 21:09:18.812 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 21:09:18.814 [INF] Hosting environment: Development
+2025-12-03 21:09:18.816 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 21:09:20.053 [WRN] Failed to determine the https port for redirect.
+2025-12-03 21:09:20.760 [INF] HTTP GET / responded 200 in 709.9808 ms
+2025-12-03 21:09:21.174 [INF] HTTP GET /favicon.ico responded 304 in 5.0441 ms
+2025-12-03 21:09:25.670 [INF] HTTP GET /Account/Login responded 200 in 150.5026 ms
+2025-12-03 21:09:34.506 [INF] Login attempt for user: organizer@virtualeventticketing.com
+2025-12-03 21:09:34.775 [INF] User organizer@virtualeventticketing.com (ID: 36712cd5-f15f-4473-80c9-c8f27e860032, Username: Organizer) logged in successfully from ::1
+2025-12-03 21:09:34.783 [INF] User organizer@virtualeventticketing.com (Username: Organizer) logged in successfully
+2025-12-03 21:09:34.804 [INF] HTTP POST /Account/Login responded 302 in 366.5946 ms
+2025-12-03 21:09:34.854 [INF] HTTP GET / responded 200 in 33.8848 ms
+2025-12-03 21:09:34.888 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 0.6217 ms
+2025-12-03 21:10:26.680 [INF] HTTP GET /Dashboard responded 200 in 320.1799 ms
+2025-12-03 21:12:12.452 [INF] Application is shutting down...
+2025-12-03 21:12:17.371 [INF] Starting Virtual Event Ticketing System
+2025-12-03 21:12:19.963 [INF] Database seeded successfully
+2025-12-03 21:12:20.118 [INF] Now listening on: http://localhost:5274
+2025-12-03 21:12:20.126 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 21:12:20.130 [INF] Hosting environment: Development
+2025-12-03 21:12:20.132 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 21:12:20.602 [WRN] Failed to determine the https port for redirect.
+2025-12-03 21:12:21.211 [INF] HTTP GET / responded 200 in 621.5525 ms
+2025-12-03 21:12:23.775 [INF] HTTP GET /Dashboard responded 200 in 389.1283 ms
+2025-12-03 21:12:27.510 [INF] HTTP GET /Event responded 200 in 141.2168 ms
+2025-12-03 21:12:29.539 [INF] HTTP GET /Dashboard responded 200 in 19.6353 ms
+2025-12-03 21:12:38.763 [INF] HTTP GET / responded 200 in 5.5629 ms
+2025-12-03 21:12:49.026 [INF] HTTP GET /Profile responded 200 in 70.5038 ms
+2025-12-03 21:13:13.619 [INF] User 36712cd5-f15f-4473-80c9-c8f27e860032 viewed their purchases. Count: 0
+2025-12-03 21:13:13.644 [INF] HTTP GET /Purchase/MyPurchases responded 200 in 56.2763 ms
+2025-12-03 21:13:13.682 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 7.8793 ms
+2025-12-03 21:13:23.308 [INF] HTTP GET /Dashboard responded 200 in 16.3692 ms
+2025-12-03 21:13:28.546 [INF] HTTP GET /Event/MyAnalytics responded 200 in 72.2546 ms
+2025-12-03 21:13:28.921 [INF] HTTP GET /Event/GetAnalyticsData responded 200 in 223.2179 ms
+2025-12-03 21:13:35.441 [INF] HTTP GET /Profile responded 200 in 9.2902 ms
+2025-12-03 21:13:40.008 [INF] HTTP GET /Event responded 200 in 14.6829 ms
+2025-12-03 21:14:11.819 [INF] User Organizer logged out
+2025-12-03 21:14:11.838 [INF] HTTP POST /Account/Logout responded 302 in 65.2754 ms
+2025-12-03 21:14:11.959 [INF] HTTP GET /Account/Login responded 200 in 102.0020 ms
+2025-12-03 21:14:13.969 [INF] HTTP GET /Account/Login responded 200 in 10.2433 ms
+2025-12-03 21:14:21.151 [INF] Login attempt for user: admin@virtualeventticketing.com
+2025-12-03 21:14:21.452 [INF] User admin@virtualeventticketing.com (ID: 9042e7e5-16d6-4895-ac5d-00b9c13ba74c, Username: admin@virtualeventticketing.com) logged in successfully from ::1
+2025-12-03 21:14:21.463 [INF] User admin@virtualeventticketing.com (Username: admin@virtualeventticketing.com) logged in successfully
+2025-12-03 21:14:21.467 [INF] HTTP POST /Account/Login responded 302 in 378.7843 ms
+2025-12-03 21:14:21.487 [INF] HTTP GET / responded 200 in 9.9668 ms
+2025-12-03 21:14:24.688 [INF] HTTP GET /Dashboard responded 200 in 102.0550 ms
+2025-12-03 21:14:27.613 [INF] HTTP GET /Event/MyAnalytics responded 200 in 55.0780 ms
+2025-12-03 21:14:27.854 [INF] HTTP GET /Event/GetAnalyticsData responded 200 in 33.5325 ms
+2025-12-03 21:14:42.160 [INF] HTTP GET / responded 200 in 15.1709 ms
+2025-12-03 21:15:42.252 [INF] HTTP GET / responded 200 in 23.4337 ms
+2025-12-03 21:15:49.351 [INF] Application is shutting down...
+2025-12-03 21:17:43.296 [INF] Starting Virtual Event Ticketing System
+2025-12-03 21:17:45.832 [INF] Database seeded successfully
+2025-12-03 21:17:46.006 [INF] Now listening on: http://localhost:5274
+2025-12-03 21:17:46.016 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 21:17:46.020 [INF] Hosting environment: Development
+2025-12-03 21:17:46.021 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 21:17:46.567 [WRN] Failed to determine the https port for redirect.
+2025-12-03 21:17:47.228 [INF] HTTP GET / responded 200 in 667.4706 ms
+2025-12-03 21:17:55.588 [INF] HTTP GET /Dashboard responded 200 in 377.1468 ms
+2025-12-03 21:18:09.123 [INF] HTTP GET /Dashboard responded 200 in 40.5202 ms
+2025-12-03 21:18:17.809 [INF] HTTP GET /Dashboard responded 200 in 18.3807 ms
+2025-12-03 21:18:21.302 [INF] HTTP GET /Event/MyAnalytics responded 200 in 111.4256 ms
+2025-12-03 21:18:21.644 [INF] HTTP GET /Event/GetAnalyticsData responded 200 in 237.5920 ms
+2025-12-03 21:18:28.336 [INF] HTTP GET /UserManagement responded 200 in 75.8468 ms
+2025-12-03 21:18:28.371 [INF] HTTP GET /VirtualEventTicketingSystem.styles.css responded 304 in 6.9013 ms
+2025-12-03 21:18:33.768 [INF] HTTP GET /Dashboard responded 200 in 11.8239 ms
+2025-12-03 21:18:43.888 [INF] Application is shutting down...
+2025-12-03 21:28:51.370 [INF] Starting Virtual Event Ticketing System
+2025-12-03 21:28:54.035 [INF] Database seeded successfully
+2025-12-03 21:28:54.193 [INF] Now listening on: http://localhost:5274
+2025-12-03 21:28:54.202 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 21:28:54.204 [INF] Hosting environment: Development
+2025-12-03 21:28:54.206 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 21:28:54.658 [WRN] Failed to determine the https port for redirect.
+2025-12-03 21:28:55.474 [INF] HTTP GET / responded 200 in 826.0752 ms
+2025-12-03 21:28:55.477 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 304 in 3.8808 ms
+2025-12-03 21:28:55.477 [INF] HTTP GET /lib/bootstrap/dist/css/bootstrap.min.css responded 304 in 6.5075 ms
+2025-12-03 21:28:55.477 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 304 in 0.7675 ms
+2025-12-03 21:28:55.477 [INF] HTTP GET /css/site.css responded 304 in 6.5315 ms
+2025-12-03 21:28:55.477 [INF] HTTP GET /js/site.js responded 304 in 0.9855 ms
+2025-12-03 21:29:00.135 [INF] HTTP GET /Dashboard responded 200 in 371.1400 ms
+2025-12-03 21:31:21.481 [INF] Application is shutting down...
+2025-12-03 21:31:26.594 [INF] Starting Virtual Event Ticketing System
+2025-12-03 21:31:29.104 [INF] Database seeded successfully
+2025-12-03 21:31:29.260 [INF] Now listening on: http://localhost:5274
+2025-12-03 21:31:29.268 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 21:31:29.270 [INF] Hosting environment: Development
+2025-12-03 21:31:29.271 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 21:31:29.838 [WRN] Failed to determine the https port for redirect.
+2025-12-03 21:31:30.476 [INF] HTTP GET / responded 200 in 642.8423 ms
+2025-12-03 21:31:34.676 [INF] HTTP GET /Dashboard responded 200 in 402.0697 ms
+2025-12-03 21:34:36.197 [INF] Application is shutting down...
+2025-12-03 21:35:10.827 [INF] Starting Virtual Event Ticketing System
+2025-12-03 21:35:13.403 [INF] Database seeded successfully
+2025-12-03 21:35:13.563 [INF] Now listening on: http://localhost:5274
+2025-12-03 21:35:13.571 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 21:35:13.575 [INF] Hosting environment: Development
+2025-12-03 21:35:13.578 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 21:35:14.095 [WRN] Failed to determine the https port for redirect.
+2025-12-03 21:35:14.751 [INF] HTTP GET / responded 200 in 664.2888 ms
+2025-12-03 21:35:20.117 [INF] HTTP GET /Dashboard responded 200 in 413.5716 ms
+2025-12-03 21:35:20.163 [INF] HTTP GET /lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js responded 304 in 15.2260 ms
+2025-12-03 21:35:20.163 [INF] HTTP GET /lib/jquery-validation/dist/jquery.validate.min.js responded 304 in 15.5605 ms
+2025-12-03 21:35:30.683 [INF] HTTP GET / responded 200 in 31.3641 ms
+2025-12-03 21:35:50.275 [INF] User admin@virtualeventticketing.com logged out
+2025-12-03 21:35:50.300 [INF] HTTP POST /Account/Logout responded 302 in 97.7332 ms
+2025-12-03 21:35:50.422 [INF] HTTP GET /Account/Login responded 200 in 107.0568 ms
+2025-12-03 21:35:59.829 [INF] Login attempt for user: organizer@virtualeventticketing.com
+2025-12-03 21:36:00.115 [INF] User organizer@virtualeventticketing.com (ID: 36712cd5-f15f-4473-80c9-c8f27e860032, Username: Organizer) logged in successfully from ::1
+2025-12-03 21:36:00.128 [INF] User organizer@virtualeventticketing.com (Username: Organizer) logged in successfully
+2025-12-03 21:36:00.134 [INF] HTTP POST /Account/Login responded 302 in 371.1195 ms
+2025-12-03 21:36:00.164 [INF] HTTP GET / responded 200 in 10.1619 ms
+2025-12-03 21:36:00.199 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 0.5035 ms
+2025-12-03 21:36:02.598 [INF] HTTP GET /Dashboard responded 200 in 68.6074 ms
+2025-12-03 21:36:07.103 [INF] HTTP GET /Event/MyAnalytics responded 200 in 167.0217 ms
+2025-12-03 21:36:07.728 [INF] HTTP GET /Event/GetAnalyticsData responded 200 in 331.3580 ms
+2025-12-03 21:36:15.331 [INF] HTTP GET /Purchase responded 302 in 10.5129 ms
+2025-12-03 21:36:15.384 [INF] HTTP GET /Account/AccessDenied responded 200 in 38.5942 ms
+2025-12-03 21:36:26.177 [INF] Application is shutting down...
+2025-12-03 21:58:04.122 [INF] Starting Virtual Event Ticketing System
+2025-12-03 21:58:06.552 [INF] Database seeded successfully
+2025-12-03 21:58:06.719 [INF] Now listening on: http://localhost:5274
+2025-12-03 21:58:06.728 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 21:58:06.731 [INF] Hosting environment: Development
+2025-12-03 21:58:06.733 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 21:58:07.448 [WRN] Failed to determine the https port for redirect.
+2025-12-03 21:58:08.261 [INF] HTTP GET / responded 200 in 818.2462 ms
+2025-12-03 21:58:08.306 [INF] HTTP GET /VirtualEventTicketingSystem.styles.css responded 304 in 1.9074 ms
+2025-12-03 21:58:08.306 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 11.6843 ms
+2025-12-03 21:58:20.317 [INF] HTTP GET /Home/Search responded 200 in 188.7727 ms
+2025-12-03 21:58:26.321 [INF] HTTP GET /Home/Index responded 200 in 33.5362 ms
+2025-12-03 21:58:29.857 [INF] HTTP GET /Home/Search responded 200 in 8.7549 ms
+2025-12-03 21:58:35.287 [INF] HTTP GET /Home/Index responded 200 in 8.5739 ms
+2025-12-03 21:58:40.520 [INF] Application is shutting down...
+2025-12-03 22:00:24.489 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:00:26.838 [INF] Database seeded successfully
+2025-12-03 22:00:26.994 [INF] Now listening on: http://localhost:5274
+2025-12-03 22:00:27.003 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:00:27.005 [INF] Hosting environment: Development
+2025-12-03 22:00:27.007 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 22:00:27.278 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:00:27.840 [INF] HTTP GET / responded 200 in 571.7088 ms
+2025-12-03 22:02:13.517 [INF] Application is shutting down...
+2025-12-03 22:02:22.065 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:02:24.479 [INF] Database seeded successfully
+2025-12-03 22:02:24.635 [INF] Now listening on: http://localhost:5274
+2025-12-03 22:02:24.642 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:02:24.644 [INF] Hosting environment: Development
+2025-12-03 22:02:24.646 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 22:02:24.844 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:02:25.457 [INF] HTTP GET / responded 200 in 617.5595 ms
+2025-12-03 22:02:37.110 [INF] Application is shutting down...
+2025-12-03 22:11:32.061 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:11:34.376 [INF] Database seeded successfully
+2025-12-03 22:11:34.542 [INF] Now listening on: http://localhost:5274
+2025-12-03 22:11:34.550 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:11:34.553 [INF] Hosting environment: Development
+2025-12-03 22:11:34.555 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 22:11:34.855 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:11:35.746 [INF] HTTP GET / responded 200 in 898.3187 ms
+2025-12-03 22:11:35.786 [INF] HTTP GET /uploads/36712cd5-f15f-4473-80c9-c8f27e860032_30ebb451-8fbf-4fa0-a464-e9789c0564eb.jpg responded 304 in 10.6404 ms
+2025-12-03 22:13:15.807 [INF] Application is shutting down...
+2025-12-03 22:13:20.261 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:13:22.577 [INF] Database seeded successfully
+2025-12-03 22:13:22.737 [INF] Now listening on: http://localhost:5274
+2025-12-03 22:13:22.747 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:13:22.750 [INF] Hosting environment: Development
+2025-12-03 22:13:22.751 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 22:13:23.055 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:13:23.627 [INF] HTTP GET / responded 200 in 577.3374 ms
+2025-12-03 22:13:23.652 [INF] HTTP GET /css/site.css responded 304 in 6.9652 ms
+2025-12-03 22:13:23.652 [INF] HTTP GET /lib/bootstrap/dist/css/bootstrap.min.css responded 304 in 7.0046 ms
+2025-12-03 22:13:23.896 [INF] HTTP GET /lib/jquery/dist/jquery.min.js responded 304 in 0.6553 ms
+2025-12-03 22:13:23.897 [INF] HTTP GET /lib/bootstrap/dist/js/bootstrap.bundle.min.js responded 304 in 0.1419 ms
+2025-12-03 22:13:23.897 [INF] HTTP GET /js/site.js responded 304 in 0.1419 ms
+2025-12-03 22:13:29.870 [INF] Application is shutting down...
+2025-12-03 22:13:33.554 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:13:35.895 [INF] Database seeded successfully
+2025-12-03 22:13:36.061 [INF] Now listening on: http://localhost:5274
+2025-12-03 22:13:36.068 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:13:36.070 [INF] Hosting environment: Development
+2025-12-03 22:13:36.073 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 22:13:37.073 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:13:37.850 [INF] HTTP GET / responded 200 in 780.3554 ms
+2025-12-03 22:13:44.069 [INF] Application is shutting down...
+2025-12-03 22:15:44.675 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:15:47.102 [INF] Database seeded successfully
+2025-12-03 22:15:47.264 [INF] Now listening on: http://localhost:5274
+2025-12-03 22:15:47.273 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:15:47.275 [INF] Hosting environment: Development
+2025-12-03 22:15:47.276 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 22:15:47.488 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:15:48.048 [INF] HTTP GET / responded 200 in 563.3643 ms
+2025-12-03 22:16:10.989 [INF] Application is shutting down...
+2025-12-03 22:17:55.326 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:17:57.788 [INF] Database seeded successfully
+2025-12-03 22:17:57.951 [INF] Now listening on: http://localhost:5274
+2025-12-03 22:17:57.959 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:17:57.961 [INF] Hosting environment: Development
+2025-12-03 22:17:57.963 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 22:17:59.436 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:18:00.339 [INF] HTTP GET / responded 200 in 908.1813 ms
+2025-12-03 22:18:05.474 [INF] HTTP GET /Account/Login responded 200 in 126.4419 ms
+2025-12-03 22:18:12.593 [INF] Login attempt for user: seymasibel.ekinci@georgebrown.ca
+2025-12-03 22:18:12.864 [INF] User seymasibel.ekinci@georgebrown.ca (ID: 8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31, Username: seyma) logged in successfully from ::1
+2025-12-03 22:18:12.874 [INF] User seymasibel.ekinci@georgebrown.ca (Username: seyma) logged in successfully
+2025-12-03 22:18:12.897 [INF] HTTP POST /Account/Login responded 302 in 358.5126 ms
+2025-12-03 22:18:12.977 [INF] HTTP GET / responded 200 in 65.0428 ms
+2025-12-03 22:18:13.014 [INF] HTTP GET /uploads/8c79c0a5-b5c9-4caa-a3b9-6bb03d731b31_506ba0ef-7ae7-418b-bada-59338b841780.jpeg responded 304 in 5.7979 ms
+2025-12-03 22:18:29.306 [INF] HTTP GET /Profile responded 200 in 93.0224 ms
+2025-12-03 22:18:31.712 [INF] HTTP GET /Account/ChangeEmail responded 404 in 48.4441 ms
+2025-12-03 22:34:35.930 [INF] Application is shutting down...
+2025-12-03 22:34:45.642 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:34:46.136 [FTL] Application terminated unexpectedly
+System.InvalidOperationException: Unable to find the required services. Please add all the required services by calling 'IServiceCollection.AddRazorPages' inside the call to 'ConfigureServices(...)' in the application startup code.
+   at Microsoft.AspNetCore.Builder.RazorPagesEndpointRouteBuilderExtensions.EnsureRazorPagesServices(IEndpointRouteBuilder endpoints)
+   at Microsoft.AspNetCore.Builder.RazorPagesEndpointRouteBuilderExtensions.MapRazorPages(IEndpointRouteBuilder endpoints)
+   at Program.<Main>$(String[] args) in C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem\Program.cs:line 117
+2025-12-03 22:37:53.925 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:37:56.267 [INF] Database seeded successfully
+2025-12-03 22:37:56.427 [INF] Now listening on: http://localhost:5274
+2025-12-03 22:37:56.436 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:37:56.438 [INF] Hosting environment: Development
+2025-12-03 22:37:56.440 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 22:37:56.759 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:37:57.546 [INF] HTTP GET / responded 200 in 793.5157 ms
+2025-12-03 22:38:03.119 [INF] HTTP GET /Identity/Account/Manage responded 200 in 242.6380 ms
+2025-12-03 22:38:03.152 [INF] HTTP GET /VirtualEventTicketingSystem.styles.css responded 304 in 6.9026 ms
+2025-12-03 22:38:03.158 [INF] HTTP GET /lib/jquery-validation-unobtrusive/dist/jquery.validate.unobtrusive.min.js responded 304 in 1.3443 ms
+2025-12-03 22:38:03.158 [INF] HTTP GET /lib/jquery-validation/dist/jquery.validate.min.js responded 304 in 0.9482 ms
+2025-12-03 22:38:09.513 [INF] HTTP GET /Identity/Account/Manage/Email responded 200 in 94.0242 ms
+2025-12-03 22:38:13.424 [INF] HTTP GET /Identity/Account/Manage responded 200 in 17.3016 ms
+2025-12-03 22:38:16.228 [INF] HTTP GET /Identity/Account/Manage/ChangePassword responded 200 in 53.6825 ms
+2025-12-03 22:38:19.026 [INF] HTTP GET /Identity/Account/Manage/TwoFactorAuthentication responded 200 in 56.5271 ms
+2025-12-03 22:38:26.400 [INF] HTTP GET /Identity/Account/Manage/PersonalData responded 200 in 34.0309 ms
+2025-12-03 22:39:16.871 [INF] Application is shutting down...
+2025-12-03 22:40:07.170 [INF] Starting Virtual Event Ticketing System
+2025-12-03 22:40:09.689 [INF] Database seeded successfully
+2025-12-03 22:40:09.840 [INF] Now listening on: http://localhost:5274
+2025-12-03 22:40:09.849 [INF] Application started. Press Ctrl+C to shut down.
+2025-12-03 22:40:09.852 [INF] Hosting environment: Development
+2025-12-03 22:40:09.853 [INF] Content root path: C:\Users\seym_\Desktop\VirtualEventTicketingSystem\VirtualEventTicketingSystem
+2025-12-03 22:40:10.466 [WRN] Failed to determine the https port for redirect.
+2025-12-03 22:40:11.172 [INF] HTTP GET / responded 200 in 710.9861 ms
+2025-12-03 22:40:15.237 [INF] HTTP GET /Identity/Account/Manage responded 200 in 312.4869 ms
+2025-12-03 22:40:17.045 [INF] HTTP GET /Identity/Account/Manage/PersonalData responded 200 in 45.2247 ms
+2025-12-03 22:40:26.843 [INF] User seyma logged out
+2025-12-03 22:40:26.872 [INF] HTTP POST /Account/Logout responded 302 in 75.4322 ms
+2025-12-03 22:40:26.965 [INF] HTTP GET /Account/Login responded 200 in 74.3829 ms
+2025-12-03 22:40:35.919 [INF] HTTP GET / responded 200 in 9.3958 ms
+2025-12-03 22:40:39.959 [INF] HTTP GET /Event responded 200 in 111.3954 ms
+2025-12-03 22:40:43.805 [INF] HTTP GET /Event/Details/1 responded 200 in 38.5676 ms
+2025-12-03 22:40:46.581 [INF] HTTP GET /Purchase/Create responded 302 in 14.6784 ms
+2025-12-03 22:40:46.598 [INF] HTTP GET /Account/Login responded 200 in 9.1907 ms
+2025-12-03 22:41:41.776 [INF] Application is shutting down...

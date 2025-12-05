@@ -1,0 +1,435 @@
+﻿@model List<Event>
+
+@{
+    ViewData["Title"] = "Home";
+}
+
+<style>
+    .search-container {
+        position: relative;
+        margin-left: auto !important;
+    }
+    
+    .section-head .d-flex {
+        width: 100%;
+    }
+    
+    .search-container .input-group {
+        box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        border-radius: 8px;
+    }
+    
+    .search-container .form-control:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    .search-container .input-group-text {
+        cursor: pointer;
+        transition: background-color 0.2s ease;
+    }
+    
+    .search-container .input-group-text:hover {
+        background-color: #f3f4f6 !important;
+    }
+    
+    .search-container .input-group-text:hover i {
+        color: #6b7280 !important;
+    }
+    
+    #search-loading {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        margin-top: 0.25rem;
+    }
+    
+    @@media (max-width: 768px) {
+        .section-head {
+            flex-direction: column;
+            gap: 1rem;
+        }
+        
+        .search-container {
+            max-width: 100% !important;
+            width: 100%;
+        }
+    }
+</style>
+
+<main class="home-index">
+    <!-- HERO -->
+    <section class="hero">
+        <div class="hero-inner">
+            <h1>Plan, Manage and Experience Virtual Events Effortlessly.</h1>
+            <div class="hero-actions" aria-label="Primary actions">
+                <a class="btn btn-primary" href="/Event">Browse Events</a>
+                <a class="btn btn-ghost" href="/Purchase">Buy Tickets</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- FEATURED EVENTS HEADER -->
+    <div class="section-head mb-4">
+        <div class="d-flex justify-content-between align-items-center flex-wrap w-100">
+            <div>
+                <h2>Featured Events</h2>
+                <p class="section-sub" id="event-count">@Model.Count event@(Model.Count == 1 ? "" : "s") available</p>
+            </div>
+            <!-- Live Search Input - Right Side -->
+            <div class="search-container" style="max-width: 400px; margin-left: auto;">
+                <div class="input-group">
+                    <input type="text" 
+                           class="form-control" 
+                           id="live-search-input" 
+                           placeholder="Search events by name or category..." 
+                           autocomplete="off">
+                    <button class="btn btn-outline-secondary" type="button" id="clear-search" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <span class="input-group-text bg-white border-start-0" id="search-icon">
+                        <i class="fas fa-search text-muted"></i>
+                    </span>
+                </div>
+                <div id="search-loading" class="text-muted small mt-2" style="display: none;">
+                    <i class="fas fa-spinner fa-spin"></i> Searching...
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- EVENTS CONTAINER -->
+    <div id="events-container">
+        @await Html.PartialAsync("_EventPartial", Model)
+    </div>
+
+    <!-- SHOPPING CART BADGE -->
+    <div id="cart-badge" class="position-fixed bottom-0 end-0 m-4" style="display: none; z-index: 1050;">
+        <button class="btn btn-primary btn-lg rounded-circle" data-bs-toggle="modal" data-bs-target="#cartModal">
+            <i class="fas fa-shopping-cart"></i>
+            <span class="badge bg-danger rounded-pill position-absolute top-0 start-100 translate-middle" id="cart-count">0</span>
+        </button>
+    </div>
+
+    <!-- CART MODAL -->
+    <div class="modal fade" id="cartModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">Shopping Cart</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="cart-items">
+                    <p class="text-muted">Your cart is empty.</p>
+                </div>
+                <div class="modal-footer">
+                    <div class="me-auto">
+                        <strong>Total: $<span id="cart-total">0.00</span></strong>
+                    </div>
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" class="btn btn-primary" id="checkout-btn" onclick="checkout()">Checkout</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- PURCHASE CONFIRMATION MODAL -->
+    <div class="modal fade" id="purchaseConfirmationModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-success text-white">
+                    <h5 class="modal-title"><i class="fas fa-check-circle"></i> Purchase Successful!</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body text-center">
+                    <div id="confetti-container" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1;"></div>
+                    <div style="position: relative; z-index: 2;">
+                        <h4>Thank you for your purchase!</h4>
+                        <p>Your tickets have been confirmed.</p>
+                        <p class="text-muted">Redirecting to checkout...</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/particles.js@2.0.0/particles.min.js"></script>
+    <script>
+        // Live Search Functionality
+        let searchTimeout;
+        const liveSearchInput = document.getElementById('live-search-input');
+        const clearSearchBtn = document.getElementById('clear-search');
+        const searchLoading = document.getElementById('search-loading');
+        const eventsContainer = document.getElementById('events-container');
+        const eventCount = document.getElementById('event-count');
+
+        if (liveSearchInput) {
+            // Show/hide clear button
+            liveSearchInput.addEventListener('input', function() {
+                if (this.value.trim().length > 0) {
+                    clearSearchBtn.style.display = 'block';
+                } else {
+                    clearSearchBtn.style.display = 'none';
+                }
+            });
+
+            // Clear search
+            clearSearchBtn.addEventListener('click', function() {
+                liveSearchInput.value = '';
+                clearSearchBtn.style.display = 'none';
+                performSearch('');
+            });
+
+            // Live search with debounce
+            liveSearchInput.addEventListener('input', function() {
+                const query = this.value.trim();
+                
+                clearTimeout(searchTimeout);
+                
+                if (query.length === 0) {
+                    // Reset to show all events
+                    performSearch('');
+                    return;
+                }
+
+                // Show loading indicator
+                searchLoading.style.display = 'block';
+                
+                // Debounce search - wait 300ms after user stops typing
+                searchTimeout = setTimeout(() => {
+                    performSearch(query);
+                }, 300);
+            });
+        }
+
+        function performSearch(query) {
+            const url = query ? `/Home/Search?q=${encodeURIComponent(query)}` : '/Home/Index';
+            
+            fetch(url, {
+                method: 'GET',
+                headers: {
+                    'X-Requested-With': 'XMLHttpRequest',
+                    'Accept': 'text/html'
+                }
+            })
+            .then(response => {
+                if (!response.ok) {
+                    throw new Error('Search failed');
+                }
+                return response.text();
+            })
+            .then(html => {
+                // Update events container
+                eventsContainer.innerHTML = html;
+                
+                // Update event count
+                const eventCards = eventsContainer.querySelectorAll('.card');
+                const count = eventCards.length;
+                eventCount.textContent = `${count} event${count === 1 ? '' : 's'} ${query ? 'found' : 'available'}`;
+                
+                // Reattach cart listeners to new elements
+                attachCartListeners();
+                
+                // Hide loading
+                searchLoading.style.display = 'none';
+            })
+            .catch(error => {
+                console.error('Search error:', error);
+                searchLoading.style.display = 'none';
+                eventsContainer.innerHTML = '<div class="alert alert-danger">Error performing search. Please try again.</div>';
+            });
+        }
+
+        // Cart functionality
+        let cart = JSON.parse(sessionStorage.getItem('cart') || '[]');
+        updateCartBadge();
+
+
+
+        function attachCartListeners() {
+            document.querySelectorAll('.add-to-cart').forEach(btn => {
+                btn.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    const eventId = parseInt(this.dataset.eventId);
+                    const eventName = this.dataset.eventName;
+                    const eventPrice = parseFloat(this.dataset.eventPrice);
+                    const availableTickets = parseInt(this.dataset.availableTickets);
+
+                    if (availableTickets <= 0) {
+                        alert('This event is sold out!');
+                        return;
+                    }
+
+                    addToCart(eventId, eventName, eventPrice, availableTickets);
+                });
+            });
+        }
+
+        function addToCart(eventId, eventName, price, availableTickets) {
+            // Check if event is sold out
+            if (availableTickets <= 0) {
+                showNotification('This event is sold out!', 'warning');
+                return;
+            }
+
+            const existingItem = cart.find(item => item.eventId === eventId);
+            
+            if (existingItem) {
+                // Check if adding one more would exceed available tickets
+                if (existingItem.quantity >= availableTickets) {
+                    showNotification(`Only ${availableTickets} ticket${availableTickets === 1 ? '' : 's'} available!`, 'warning');
+                    return;
+                }
+                existingItem.quantity++;
+            } else {
+                cart.push({
+                    eventId: eventId,
+                    eventName: eventName,
+                    price: price,
+                    quantity: 1,
+                    availableTickets: availableTickets
+                });
+            }
+
+            // Save to session storage
+            sessionStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update UI instantly
+            updateCartBadge();
+            updateCartModal();
+            
+            // Show low stock warning if applicable
+            const item = cart.find(item => item.eventId === eventId);
+            if (item && item.availableTickets <= 7) {
+                showNotification(`Only ${item.availableTickets} ticket${item.availableTickets === 1 ? '' : 's'} left!`, 'warning');
+            } else {
+                showNotification('Ticket added to cart!', 'success');
+            }
+        }
+
+        // Notification helper
+        function showNotification(message, type = 'info') {
+            const alertClass = type === 'success' ? 'alert-success' : type === 'warning' ? 'alert-warning' : 'alert-info';
+            const $notification = $(`
+                <div class="alert ${alertClass} alert-dismissible fade show position-fixed" 
+                     style="top: 20px; right: 20px; z-index: 9999; min-width: 300px;">
+                    ${message}
+                    <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+                </div>
+            `);
+            $('body').append($notification);
+            setTimeout(() => $notification.fadeOut(() => $notification.remove()), 3000);
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.quantity, 0);
+            const badge = document.getElementById('cart-badge');
+            const count = document.getElementById('cart-count');
+            
+            if (totalItems > 0) {
+                badge.style.display = 'block';
+                count.textContent = totalItems;
+            } else {
+                badge.style.display = 'none';
+            }
+        }
+
+        function updateCartModal() {
+            const container = document.getElementById('cart-items');
+            const totalEl = document.getElementById('cart-total');
+            
+            if (cart.length === 0) {
+                container.innerHTML = '<p class="text-muted">Your cart is empty.</p>';
+                totalEl.textContent = '0.00';
+                return;
+            }
+
+            let html = '<table class="table"><thead><tr><th>Event</th><th>Price</th><th>Quantity</th><th>Total</th><th></th></tr></thead><tbody>';
+            let total = 0;
+
+            cart.forEach((item, index) => {
+                const itemTotal = item.price * item.quantity;
+                total += itemTotal;
+                const lowStockWarning = item.availableTickets <= 7 && item.availableTickets > 0 
+                    ? `<small class="text-danger d-block">Only ${item.availableTickets} left!</small>` 
+                    : '';
+                html += `
+                    <tr>
+                        <td>
+                            <strong>${item.eventName}</strong>
+                            ${lowStockWarning}
+                        </td>
+                        <td>$${item.price.toFixed(2)}</td>
+                        <td>
+                            <input type="number" class="form-control form-control-sm d-inline-block" 
+                                   style="width: 80px;" 
+                                   value="${item.quantity}" 
+                                   min="1" 
+                                   max="${item.availableTickets}"
+                                   onchange="updateCartQuantity(${index}, this.value)">
+                        </td>
+                        <td>$${itemTotal.toFixed(2)}</td>
+                        <td><button class="btn btn-sm btn-danger" onclick="removeFromCart(${index})"><i class="fas fa-trash"></i></button></td>
+                    </tr>
+                `;
+            });
+
+            html += '</tbody></table>';
+            container.innerHTML = html;
+            totalEl.textContent = total.toFixed(2);
+        }
+
+        function updateCartQuantity(index, quantity) {
+            const qty = parseInt(quantity);
+            if (qty < 1) {
+                removeFromCart(index);
+                return;
+            }
+            if (qty > cart[index].availableTickets) {
+                showNotification(`Only ${cart[index].availableTickets} ticket${cart[index].availableTickets === 1 ? '' : 's'} available!`, 'warning');
+                // Reset to max available
+                cart[index].quantity = cart[index].availableTickets;
+                sessionStorage.setItem('cart', JSON.stringify(cart));
+                updateCartBadge();
+                updateCartModal();
+                return;
+            }
+            cart[index].quantity = qty;
+            sessionStorage.setItem('cart', JSON.stringify(cart));
+            
+            // Update UI instantly
+            updateCartBadge();
+            updateCartModal();
+            
+            // Show low stock warning if applicable
+            if (cart[index].availableTickets <= 7) {
+                showNotification(`Only ${cart[index].availableTickets} ticket${cart[index].availableTickets === 1 ? '' : 's'} left!`, 'warning');
+            }
+        }
+
+        function removeFromCart(index) {
+            cart.splice(index, 1);
+            sessionStorage.setItem('cart', JSON.stringify(cart));
+            updateCartBadge();
+            updateCartModal();
+        }
+
+        function checkout() {
+            if (cart.length === 0) {
+                showNotification('Your cart is empty!', 'warning');
+                return;
+            }
+            // Redirect to purchase page with cart data
+            sessionStorage.setItem('checkout', JSON.stringify(cart));
+            window.location.href = '/Purchase/Checkout';
+        }
+
+        // Initialize cart listeners on page load
+        attachCartListeners();
+
+        // Show cart modal when badge is clicked
+        document.getElementById('cart-badge')?.addEventListener('click', function() {
+            updateCartModal();
+        });
+    </script>
+</main>

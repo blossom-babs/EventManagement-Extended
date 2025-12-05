@@ -1,0 +1,156 @@
+﻿@model Event
+@using Microsoft.AspNetCore.Identity
+@inject UserManager<VirtualEventTicketingSystem.Models.ApplicationUser> UserManager
+@{
+  ViewData["Title"] = Model.Name;
+  var low = Model.AvailableTickets is > 0 and < 5;
+  var warn = Model.AvailableTickets is >= 5 and < 20;
+  var currentUserId = UserManager.GetUserId(User);
+  var isAdmin = User.IsInRole("Admin");
+  var isOrganizer = User.IsInRole("Organizer");
+  var canEditDelete = isAdmin || (isOrganizer && Model.OrganizerId == currentUserId);
+}
+
+<main class="container py-4" itemscope itemtype="https://schema.org/Event">
+  <!-- Breadcrumb -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb">
+      <li class="breadcrumb-item"><a asp-action="Index" asp-controller="Event">Events</a></li>
+      <li class="breadcrumb-item active" aria-current="page">@Model.Name</li>
+    </ol>
+  </nav>
+
+  <!-- Title + meta chips -->
+  <div class="d-flex flex-wrap align-items-center gap-2 mb-2">
+    <h2 class="mb-0" itemprop="name">@Model.Name</h2>
+    <span class="badge bg-secondary-subtle text-secondary-emphasis">
+      @(Model.Category?.Name ?? "No Category")
+    </span>
+    @{
+      var status = Model.Status ?? "Active";
+      var badge = status == "Active" ? "bg-success"
+               : status == "Sold Out" ? "bg-danger"
+               : "bg-secondary";
+    }
+    <span class="badge @badge">@status</span>
+  </div>
+  <p class="text-muted mb-4">
+    <i class="bi bi-calendar-event me-1"></i>
+    <time itemprop="startDate" datetime="@Model.StartDate.ToString("yyyy-MM-dd")">
+      @Model.StartDate.ToString("MMMM dd, yyyy")
+    </time>
+    @if (Model.EndDate != null)
+    {
+      <span class="mx-1">–</span>
+      <time itemprop="endDate" datetime="@Model.EndDate?.ToString("yyyy-MM-dd")">
+        @Model.EndDate?.ToString("MMMM dd, yyyy")
+      </time>
+    }
+    <span class="mx-2">•</span>
+    <i class="bi bi-clock me-1"></i>
+    @(Model.Time?.ToString("hh\\:mm tt") ?? "Time TBA")
+  </p>
+
+  <div class="row g-4">
+    <!--  Details -->
+    <div class="col-lg-8">
+      <div class="card">
+        <div class="card-body">
+          @if (!string.IsNullOrWhiteSpace(Model.Description))
+          {
+            <h5 class="card-title">About this event</h5>
+            <p class="card-text" itemprop="description">@Model.Description</p>
+            <hr />
+          }
+
+          <dl class="row mb-0">
+            <dt class="col-sm-4">Category</dt>
+            <dd class="col-sm-8">@((Model.Category?.Name) ?? "No Category")</dd>
+
+            <dt class="col-sm-4">Dates</dt>
+            <dd class="col-sm-8">
+              @Model.StartDate.ToString("MMMM dd, yyyy")
+              @(Model.EndDate == null ? "" : $" – {Model.EndDate:MMMM dd, yyyy}")
+            </dd>
+
+            <dt class="col-sm-4">Start time</dt>
+            <dd class="col-sm-8">@((Model.Time?.ToString("hh\\:mm tt")) ?? "Not specified")</dd>
+
+            <dt class="col-sm-4">Ticket price</dt>
+            <dd class="col-sm-8">$@Model.TicketPrice.ToString("F2")</dd>
+
+            <dt class="col-sm-4">Availability</dt>
+            <dd class="col-sm-8">
+              <span class="badge @(Model.AvailableTickets == 0 ? "bg-secondary" : low ? "bg-danger" : warn ? "bg-warning text-dark" : "bg-success") fs-6">
+                @Model.AvailableTickets @("left")
+              </span>
+              @if (low) { <span class="text-danger fw-semibold ms-1">Hurry—almost gone</span>; }
+            </dd>
+          </dl>
+        </div>
+      </div>
+
+      <!-- related actions -->
+      <div class="d-flex gap-2 mt-3">
+        @if (canEditDelete)
+        {
+            <a asp-action="Edit" asp-route-id="@Model.EventId" class="btn btn-outline-primary">Edit</a>
+            <a asp-action="Delete" asp-route-id="@Model.EventId" class="btn btn-outline-danger">Delete</a>
+        }
+        <a asp-action="Index" class="btn btn-outline-secondary">Back to list</a>
+      </div>
+    </div>
+
+    <!--  Purchase / sticky card -->
+    <div class="col-lg-4">
+      <div class="card position-sticky" style="top: 1rem;">
+        <div class="card-body">
+          <div class="d-flex align-items-baseline justify-content-between">
+            <div>
+              <div class="text-muted">From</div>
+              <div class="fs-3 fw-bold">$@Model.TicketPrice.ToString("F2")</div>
+            </div>
+            <div class="text-end">
+              <div class="text-muted">Status</div>
+              <div class="fw-semibold">
+                <span class="badge @badge">@status</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="progress my-3" role="progressbar" aria-label="Availability"
+               aria-valuenow="@Model.AvailableTickets" aria-valuemin="0" aria-valuemax="100">
+            @{
+              var capped = Math.Min(Model.AvailableTickets, 100);
+              var pct = Math.Max(5, 100 - capped);
+            }
+            <div class="progress-bar bg-@(low ? "danger" : warn ? "warning" : "success")" style="width:@pct%"></div>
+          </div>
+
+          <form asp-action="Create" asp-controller="Purchase" method="get" class="mt-3">
+            <input type="hidden" name="eventId" value="@Model.EventId" />
+            <div class="mb-3">
+              <label class="form-label">Quantity</label>
+              <input name="quantity" type="number" class="form-control" min="1"
+                     max="@(Math.Max(1, Model.AvailableTickets))" value="1" @(Model.AvailableTickets == 0 ? "disabled" : "") />
+              <div class="form-text">Max @Model.AvailableTickets available.</div>
+            </div>
+
+            @if (Model.AvailableTickets > 0 && (status == "Active"))
+            {
+              <button type="submit" class="btn btn-success w-100 btn-lg">
+                <i class="bi bi-ticket-perforated me-1"></i>Buy tickets
+              </button>
+            }
+            else
+            {
+              <button type="button" class="btn btn-secondary w-100 btn-lg" disabled>Not available</button>
+            }
+          </form>
+
+          
+        </div>
+      </div>
+    </div>
+  </div>
+</main>

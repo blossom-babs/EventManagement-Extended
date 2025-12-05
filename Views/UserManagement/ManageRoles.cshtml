@@ -1,0 +1,77 @@
+@model VirtualEventTicketingSystem.Models.ViewModels.ManageUserRolesViewModel
+
+@{
+    ViewData["Title"] = "Manage User Roles";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <h2><i class="fas fa-user-tag"></i> Manage Roles</h2>
+            <hr />
+
+            <div class="card mb-3">
+                <div class="card-body">
+                    <h5 class="card-title">User Information</h5>
+                    <p><strong>Name:</strong> @Model.UserName</p>
+                    <p><strong>Email:</strong> @Model.Email</p>
+                </div>
+            </div>
+
+            <form asp-action="ManageRoles" method="post">
+                <input type="hidden" asp-for="UserId" />
+                <input type="hidden" asp-for="UserName" />
+                <input type="hidden" asp-for="Email" />
+
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0">Assign Roles</h5>
+                    </div>
+                    <div class="card-body">
+                        @for (int i = 0; i < Model.UserRoles.Count; i++)
+                        {
+                            <div class="form-check mb-3">
+                                <input type="hidden" asp-for="UserRoles[i].RoleName" />
+                                <input class="form-check-input" 
+                                       type="checkbox" 
+                                       asp-for="UserRoles[i].IsSelected" 
+                                       id="role-@i" />
+                                <label class="form-check-label" for="role-@i">
+                                    <strong>@Model.UserRoles[i].RoleName</strong>
+                                    <br />
+                                    <small class="text-muted">
+                                        @switch (Model.UserRoles[i].RoleName)
+                                        {
+                                            case "Admin":
+                                                <span>Full system access - can manage everything</span>
+                                                break;
+                                            case "Organizer":
+                                                <span>Can create and manage events</span>
+                                                break;
+                                            case "Attendee":
+                                                <span>Can browse events and purchase tickets</span>
+                                                break;
+                                        }
+                                    </small>
+                                </label>
+                            </div>
+                        }
+                    </div>
+                </div>
+
+                <div class="mt-3">
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-save"></i> Save Changes
+                    </button>
+                    <a asp-action="Index" class="btn btn-secondary">
+                        <i class="fas fa-arrow-left"></i> Back to List
+                    </a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

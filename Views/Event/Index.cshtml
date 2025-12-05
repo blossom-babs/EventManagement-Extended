@@ -1,0 +1,109 @@
+﻿@model List<Event>
+
+@{
+    ViewData["Title"] = "Events";
+    var categories = ViewBag.Categories as IEnumerable<Category>;
+    string sort = Context.Request.Query["sort"];
+    string q = Context.Request.Query["q"];
+    string cat = Context.Request.Query["categoryId"];
+}
+
+<main class="container py-3">
+    <!-- Page header -->
+    <div class="d-flex align-items-center justify-content-between mb-3">
+        <div>
+            <h2 class="mb-0">Events</h2>
+            <small class="text-muted">@Model.Count event@(Model.Count == 1 ? "" : "s")</small>
+        </div>
+        <a asp-action="Create" class="btn btn-primary">
+            <i class="bi bi-plus-lg me-1"></i>Create New Event
+        </a>
+    </div>
+
+
+
+@if (TempData["Success"] != null) {
+    <div class="alert alert-success">@TempData["Success"]</div>
+}
+@if (TempData["Error"] != null) {
+    <div class="alert alert-danger">@TempData["Error"]</div>
+}
+    
+    <!-- Toolbar: search / filter / sort -->
+    <form method="get" class="row g-2 align-items-end mb-3">
+        <div class="col-12 col-md-4">
+            <label for="q" class="form-label mb-1">Search</label>
+            <input id="q" name="q" value="@q" class="form-control" placeholder="Search by name or date…" oninput="debouncedRefresh()"/>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label for="categoryId" class="form-label mb-1">Category</label>
+            <select id="categoryId" name="categoryId" class="form-select" onchange="refresh()">
+                <option value="">All</option>
+                @if (categories != null)
+                {
+                    foreach (var c in categories)
+                    {
+                        <option value="@c.CategoryId" selected="@(cat == c.CategoryId.ToString() ? "selected" : null)">@c.Name</option>
+                    }
+                }
+            </select>
+        </div>
+
+        <div class="col-6 col-md-3">
+            <label for="sort" class="form-label mb-1">Sort</label>
+            <select id="sort" name="sort" class="form-select" onchange="refresh()">
+                <option value="date" selected="@(sort=="date" ? "selected" : null)">Date</option>
+                <option value="name" selected="@(sort=="name" ? "selected" : null)">Name</option>
+                <option value="price" selected="@(sort=="price" ? "selected" : null)">Price</option>
+                <option value="availability" selected="@(sort=="availability" ? "selected" : null)">Availability</option>
+            </select>
+        </div>
+
+        <div class="col-12 col-md-2 d-grid">
+            <a href="@Url.Action("Index","Event")" class="btn btn-outline-secondary">
+                <i class="bi bi-arrow-counterclockwise me-1"></i>Reset Filter
+            </a>
+        </div>
+    </form>
+
+    <div id="results">
+        @await Html.PartialAsync("_EventsTable", Model)
+    </div>
+    
+
+<script>
+  const $q = document.getElementById('q');
+  const $cat = document.getElementById('categoryId');
+  const $sort = document.getElementById('sort');
+  const $results = document.getElementById('results');
+
+  let t;
+  function debouncedRefresh() {
+    clearTimeout(t);
+    t = setTimeout(refresh, 300); // 300ms debounce
+  }
+
+  function refresh() {
+    const params = new URLSearchParams({
+      q: $q.value || "",
+      categoryId: $cat.value || "",
+      sort: $sort.value || "date"
+    });
+    $results.classList.add('opacity-50'); // tiny loading cue
+    fetch(`/Event/Search?${params.toString()}`, { headers: { 'X-Requested-With': 'XMLHttpRequest' } })
+      .then(r => r.text())
+      .then(html => {
+        $results.innerHTML = html;
+      })
+      .catch(err => {
+          console.error(err);
+          $results.innerHTML = `
+        <div class="alert alert-danger">
+          Search failed. Please try again.
+        </div>`;
+      })
+      .finally(() => $results.classList.remove('opacity-50'));
+  }
+</script>
+</main>
